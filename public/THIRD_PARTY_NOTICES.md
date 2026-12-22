@@ -42,7 +42,7 @@ GEV aircraft GLBs are listed individually in its [`public/models/README.md`](htt
 - **Cesium ion** and **Google Maps Platform 3D Tiles** are not enabled or called by this application. No ion token or Google key is bundled or required. Their terms/price tiers are therefore not an authorization to add either provider later: review [Cesium terms](https://cesium.com/legal/terms-of-service), [Cesium third-party terms](https://cesium.com/legal/third-party-terms/), and [Google tile policies](https://developers.google.com/maps/documentation/tile/policies) before implementation. Google tile access is metered/billing-enabled and imposes display, caching, and attribution conditions; do not persist tile content unless a current agreement expressly permits it.
 - **Overpass API** is used only for explicit, bounded OSM ingestion through a local development proxy. It returns OSM-derived content under ODbL; no live response is used as engine state until it is validated, hashed, and converted into a local snapshot. Public instance availability and policy can change.
 
-Production dependency inventory was extended with a root license-file triage. See `CASCADE_STAGE_8_LICENSE_REVIEW.md`, `production-license-audit.json`, and `production-license-file-review.json` for the generated counts and manifest-only cases. The scan is not a legal clearance. Preserve the upstream `gods-eye-view` MIT notice and Cesium Apache-2.0 notices above; unrelated GEV datasets/services and aircraft assets are not product data sources in CASCADE.
+Production dependency inventory was extended with a root license-file triage. See `docs/third-party-provider-review.md`, `production-license-audit.json`, and `production-license-file-review.json` for the generated counts and manifest-only cases. The scan is not a legal clearance. Preserve the upstream `gods-eye-view` MIT notice and Cesium Apache-2.0 notices above; unrelated GEV datasets/services and aircraft assets are not product data sources in CASCADE.
 
 ## Stage 5 review addendum (2026-12-20; engineering inventory, not legal advice)
 
@@ -50,5 +50,5 @@ Production dependency inventory was extended with a root license-file triage. Se
 - `dompurify` is a transitive dependency of `@cesium/engine`. It is part of the 3D (Cesium) code path, which the default explorable page does not load.
 - The explorable itself loads no images, audio, fonts or outside data. Its graphics are drawn in code.
 - `public/place-fixtures/london-westminster.snapshot.json` is OpenStreetMap-derived data under ODbL 1.0 (© OpenStreetMap contributors). It is data, not code, and is not covered by any license chosen for CASCADE's source.
-- Place 3D (optional, opened by the visitor) requests Esri-hosted imagery and elevation without a key. Whether a public deployment may do that under Esri's terms has not been confirmed; see `CASCADE_STAGE_8_LICENSE_REVIEW.md`.
+- Place 3D (optional, opened by the visitor) requests Esri-hosted imagery and elevation without a key. Whether a public deployment may do that under Esri's terms has not been confirmed; see `docs/third-party-provider-review.md`.
 - No license has been chosen for CASCADE's own source.
