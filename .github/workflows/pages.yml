@@ -1,0 +1,69 @@
+# Checks CASCADE on every push to main, and can publish it to GitHub Pages as a static site.
+#
+# Publishing the site is off by default: without the repository variable below, a run installs, tests and builds,
+# and stops there. To deploy:
+#   1. Settings -> Pages -> Source: GitHub Actions
+#   2. Settings -> Secrets and variables -> Actions -> Variables: add PAGES_DEPLOY with the value true
+#   3. Actions -> this workflow -> Run workflow
+# The site is then served at https://<owner>.github.io/<repository>/.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # package-lock.json resolves the gods-eye-view git dependency as ssh://git@github.com/..., and a runner has no ssh key.
+      # Rewrite that address to https for this job only (the lockfile and package.json stay as they are).
+      - name: Fetch git dependencies over https
+        run: git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run secrets:scan
+      # Unit tests run the normal build first, then the engine, explorable and routing tests.
+      - run: npm test
+      # The deployed build: sub-path base from the repository name, static-host messaging for the live OSM import.
+      - name: Build static site
+        run: npx vite build
+        env:
+          CASCADE_BASE: /${{ github.event.repository.name }}/
+          VITE_CASCADE_STATIC: "1"
+          CASCADE_OUT_DIR: dist/pages
+      - run: node scripts/check-performance-budgets.mjs
+        env:
+          CASCADE_OUT_DIR: dist/pages
+      - uses: actions/configure-pages@v6
+        if: vars.PAGES_DEPLOY == 'true'
+      - uses: actions/upload-pages-artifact@v5
+        if: vars.PAGES_DEPLOY == 'true'
+        with:
+          path: dist/pages
+
+  deploy:
+    if: vars.PAGES_DEPLOY == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

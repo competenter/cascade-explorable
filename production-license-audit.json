@@ -1,0 +1,748 @@
+{
+  "generatedAt": "2026-12-20T12:24:18.369Z",
+  "productionPackageCount": 92,
+  "unknownLicensePackages": [
+    {
+      "name": "@cesium/wasm-splats",
+      "version": "0.1.0-alpha.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@spz-loader/core",
+      "version": "0.3.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/earcut",
+      "version": "2.1.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/pako",
+      "version": "1.0.7",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/pbf",
+      "version": "3.0.5",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/polylabel",
+      "version": "1.1.3",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/rbush",
+      "version": "3.0.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/trusted-types",
+      "version": "2.0.7",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/virtual-dom",
+      "version": "2.1.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@zip.js/zip.js",
+      "version": "2.24.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "autolinker",
+      "version": "4.1.5",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "bitmap-sdf",
+      "version": "1.0.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "browser-split",
+      "version": "0.0.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "camelize",
+      "version": "1.0.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "commander",
+      "version": "2.20.3",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "dom-walk",
+      "version": "0.1.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "dompurify",
+      "version": "3.5.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "draco3d",
+      "version": "1.5.9",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "earcut",
+      "version": "3.0.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "error",
+      "version": "4.4.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "ev-store",
+      "version": "7.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "global",
+      "version": "4.4.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "grapheme-splitter",
+      "version": "1.0.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "individual",
+      "version": "3.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "is-object",
+      "version": "1.0.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "jsep",
+      "version": "1.6.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "kdbush",
+      "version": "4.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "ktx-parse",
+      "version": "2.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "lerc",
+      "version": "2.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "long",
+      "version": "3.2.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "martinez-polygon-clipping",
+      "version": "0.7.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "mersenne-twister",
+      "version": "1.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "min-document",
+      "version": "2.19.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "next-tick",
+      "version": "0.2.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "pako",
+      "version": "3.0.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "polylabel",
+      "version": "1.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "process",
+      "version": "0.11.10",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "protobufjs",
+      "version": "8.8.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "quickselect",
+      "version": "3.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "rbush",
+      "version": "4.0.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "resolve-protobuf-schema",
+      "version": "2.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "robust-predicates",
+      "version": "2.0.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "s2-geometry",
+      "version": "1.2.10",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "splaytree",
+      "version": "0.1.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "string-template",
+      "version": "0.2.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "tinyqueue",
+      "version": "1.2.3",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "tinyqueue",
+      "version": "2.0.3",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "topojson-client",
+      "version": "3.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "urijs",
+      "version": "1.19.11",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "virtual-dom",
+      "version": "2.1.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "x-is-array",
+      "version": "0.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "x-is-string",
+      "version": "0.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "xtend",
+      "version": "4.0.2",
+      "license": "UNKNOWN"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@cesium/core",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@cesium/engine",
+      "version": "26.4.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@cesium/wasm-splats",
+      "version": "0.1.0-alpha.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@cesium/widgets",
+      "version": "16.3.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@jtarrio/signals",
+      "version": "0.10.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@jtarrio/webrtlsdr",
+      "version": "3.0.7",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "license": "ISC"
+    },
+    {
+      "name": "@mapbox/vector-tile",
+      "version": "3.0.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "@meri-imperiumi/eccodes-wasm",
+      "version": "2.48.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@spz-loader/core",
+      "version": "0.3.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@tweenjs/tween.js",
+      "version": "25.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/earcut",
+      "version": "2.1.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/geojson",
+      "version": "7946.0.16",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/node",
+      "version": "14.18.63",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/pako",
+      "version": "1.0.7",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/pbf",
+      "version": "3.0.5",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/polylabel",
+      "version": "1.1.3",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/rbush",
+      "version": "3.0.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/three",
+      "version": "0.134.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/trusted-types",
+      "version": "2.0.7",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/virtual-dom",
+      "version": "2.1.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "@types/w3c-web-usb",
+      "version": "1.0.14",
+      "license": "MIT"
+    },
+    {
+      "name": "@zip.js/zip.js",
+      "version": "2.24.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "autolinker",
+      "version": "4.1.5",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "bitmap-sdf",
+      "version": "1.0.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "browser-split",
+      "version": "0.0.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "camelize",
+      "version": "1.0.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "cesium",
+      "version": "1.146.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "commander",
+      "version": "2.20.3",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "dom-walk",
+      "version": "0.1.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "dompurify",
+      "version": "3.5.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "draco3d",
+      "version": "1.5.9",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "earcut",
+      "version": "2.2.4",
+      "license": "ISC"
+    },
+    {
+      "name": "earcut",
+      "version": "3.0.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "egm96-universal",
+      "version": "1.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "error",
+      "version": "4.4.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "ev-store",
+      "version": "7.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "global",
+      "version": "4.4.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "gods-eye-view",
+      "version": "0.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "grapheme-splitter",
+      "version": "1.0.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "hls.js",
+      "version": "1.7.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "individual",
+      "version": "3.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "is-object",
+      "version": "1.0.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "jsep",
+      "version": "1.6.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "kdbush",
+      "version": "4.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "ktx-parse",
+      "version": "2.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "lerc",
+      "version": "2.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "long",
+      "version": "3.2.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "long",
+      "version": "5.3.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "mapillary-js",
+      "version": "4.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "martinez-polygon-clipping",
+      "version": "0.7.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "mersenne-twister",
+      "version": "1.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "meshoptimizer",
+      "version": "1.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "mgrs",
+      "version": "2.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "min-document",
+      "version": "2.19.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "next-tick",
+      "version": "0.2.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "nosleep.js",
+      "version": "0.12.0",
+      "license": "MIT"
+    },
+    {
+      "name": "pako",
+      "version": "2.2.0",
+      "license": "(MIT AND Zlib)"
+    },
+    {
+      "name": "pako",
+      "version": "3.0.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "pbf",
+      "version": "3.3.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "pbf",
+      "version": "5.1.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "polylabel",
+      "version": "1.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "process",
+      "version": "0.11.10",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "protobufjs",
+      "version": "8.8.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "protocol-buffers-schema",
+      "version": "3.6.1",
+      "license": "MIT"
+    },
+    {
+      "name": "quickselect",
+      "version": "2.0.0",
+      "license": "ISC"
+    },
+    {
+      "name": "quickselect",
+      "version": "3.0.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "rbush",
+      "version": "3.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "rbush",
+      "version": "4.0.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "resolve-protobuf-schema",
+      "version": "2.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "rfc4648",
+      "version": "1.5.4",
+      "license": "MIT"
+    },
+    {
+      "name": "robust-predicates",
+      "version": "2.0.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "s2-geometry",
+      "version": "1.2.10",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "satellite.js",
+      "version": "6.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "license": "MIT"
+    },
+    {
+      "name": "splaytree",
+      "version": "0.1.4",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "string-template",
+      "version": "0.2.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "three",
+      "version": "0.134.0",
+      "license": "MIT"
+    },
+    {
+      "name": "tinyqueue",
+      "version": "1.2.3",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "tinyqueue",
+      "version": "2.0.3",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "topojson-client",
+      "version": "3.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "urijs",
+      "version": "1.19.11",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "virtual-dom",
+      "version": "2.1.1",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "x-is-array",
+      "version": "0.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "x-is-string",
+      "version": "0.1.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "xtend",
+      "version": "4.0.2",
+      "license": "UNKNOWN"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "license": "MIT"
+    }
+  ]
+}

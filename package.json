@@ -1,0 +1,42 @@
+{
+  "name": "cascade-resilience-workshop",
+  "description": "An educational urban infrastructure resilience sandbox with deterministic disruption scenarios, causal traces, and computed interventions.",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.app.json",
+    "build": "tsc -p tsconfig.json && tsc --noEmit -p tsconfig.app.json && vite build && node scripts/check-performance-budgets.mjs",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "simulate": "npm run build && node scripts/run-simulation.cjs",
+    "sensitivity": "npm run build && node scripts/run-sensitivity.cjs",
+    "sensitivity:city": "npm run build && node scripts/run-city-sensitivity.cjs",
+    "benchmark": "npm run build && node --expose-gc scripts/benchmark-simulation.cjs",
+    "test:e2e": "npm run build && playwright test",
+    "test:e2e:dev": "playwright test",
+    "perf:probe": "npm run build && node scripts/perf-probe.mjs",
+    "test:live": "node scripts/live-smoke.mjs",
+    "secrets:scan": "node scripts/secret-scan.mjs",
+    "assets:report": "node scripts/asset-size-report.mjs",
+    "licenses:production": "node scripts/audit-production-licenses.mjs",
+    "licenses:triage": "npm run licenses:production && node scripts/triage-production-licenses.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.64.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "typescript": "5.9.3",
+    "vite": "^8.3.7",
+    "vite-plugin-cesium": "^1.2.23"
+  },
+  "dependencies": {
+    "cesium": "^1.146.0",
+    "gods-eye-view": "github:bilawalsidhu/gods-eye-view#5b8e6fbc38efec15e520a4f6f24403078efd6ecf",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  }
+}

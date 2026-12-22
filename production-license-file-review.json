@@ -1,0 +1,1420 @@
+{
+  "reviewedAt": "2026-12-20T12:24:18.726Z",
+  "unknownMetadataCount": 56,
+  "locatedCount": 56,
+  "recognizedLicenseTextCount": 40,
+  "manifestOnlyCount": 16,
+  "unresolvedCount": 0,
+  "copyleftTextCount": 0,
+  "reciprocalAlternativeCount": 1,
+  "packages": [
+    {
+      "name": "@cesium/wasm-splats",
+      "version": "0.1.0-alpha.2",
+      "declaredMetadata": "Apache-2.0",
+      "locations": [
+        {
+          "packagePath": "node_modules/@cesium/wasm-splats",
+          "declaredMetadata": "Apache-2.0",
+          "licenseFiles": []
+        }
+      ],
+      "licenseFiles": [],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "@spz-loader/core",
+      "version": "0.3.1",
+      "declaredMetadata": "Apache-2.0",
+      "locations": [
+        {
+          "packagePath": "node_modules/@spz-loader/core",
+          "declaredMetadata": "Apache-2.0",
+          "licenseFiles": [
+            {
+              "file": "LICENSE.txt",
+              "bytes": 10254,
+              "identifiedAs": "Apache-2.0"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE.txt",
+          "bytes": 10254,
+          "identifiedAs": "Apache-2.0",
+          "packagePath": "node_modules/@spz-loader/core"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "@types/earcut",
+      "version": "2.1.4",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/@types/earcut",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1141,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1141,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/@types/earcut"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "@types/pako",
+      "version": "1.0.7",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/@types/pako",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1141,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1141,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/@types/pako"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "@types/pbf",
+      "version": "3.0.5",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/@types/pbf",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1141,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1141,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/@types/pbf"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "@types/polylabel",
+      "version": "1.1.3",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/@types/polylabel",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1141,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1141,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/@types/polylabel"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "@types/rbush",
+      "version": "3.0.4",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/@types/rbush",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1141,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1141,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/@types/rbush"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "@types/trusted-types",
+      "version": "2.0.7",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/@types/trusted-types",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1141,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1141,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/@types/trusted-types"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "@types/virtual-dom",
+      "version": "2.1.4",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/@types/virtual-dom",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1141,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1141,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/@types/virtual-dom"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "@zip.js/zip.js",
+      "version": "2.24.0",
+      "declaredMetadata": "BSD-3-Clause",
+      "locations": [
+        {
+          "packagePath": "node_modules/@zip.js/zip.js",
+          "declaredMetadata": "BSD-3-Clause",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1501,
+              "identifiedAs": "BSD-3-Clause"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1501,
+          "identifiedAs": "BSD-3-Clause",
+          "packagePath": "node_modules/@zip.js/zip.js"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "autolinker",
+      "version": "4.1.5",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/autolinker",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1105,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1105,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/autolinker"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "bitmap-sdf",
+      "version": "1.0.4",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/bitmap-sdf",
+          "declaredMetadata": "MIT",
+          "licenseFiles": []
+        }
+      ],
+      "licenseFiles": [],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "browser-split",
+      "version": "0.0.1",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/browser-split",
+          "declaredMetadata": "MIT",
+          "licenseFiles": []
+        }
+      ],
+      "licenseFiles": [],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "camelize",
+      "version": "1.0.1",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/camelize",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1073,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1073,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/camelize"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "commander",
+      "version": "2.20.3",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/commander",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1098,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1098,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/commander"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "dom-walk",
+      "version": "0.1.2",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/dom-walk",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENCE",
+              "bytes": 1050,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENCE",
+          "bytes": 1050,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/dom-walk"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "dompurify",
+      "version": "3.5.1",
+      "declaredMetadata": "(MPL-2.0 OR Apache-2.0)",
+      "locations": [
+        {
+          "packagePath": "node_modules/dompurify",
+          "declaredMetadata": "(MPL-2.0 OR Apache-2.0)",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 11358,
+              "identifiedAs": "Apache-2.0"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 11358,
+          "identifiedAs": "Apache-2.0",
+          "packagePath": "node_modules/dompurify"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "draco3d",
+      "version": "1.5.9",
+      "declaredMetadata": "Apache-2.0",
+      "locations": [
+        {
+          "packagePath": "node_modules/draco3d",
+          "declaredMetadata": "Apache-2.0",
+          "licenseFiles": []
+        }
+      ],
+      "licenseFiles": [],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "earcut",
+      "version": "3.0.2",
+      "declaredMetadata": "ISC",
+      "locations": [
+        {
+          "packagePath": "node_modules/earcut",
+          "declaredMetadata": "ISC",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 738,
+              "identifiedAs": null
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 738,
+          "identifiedAs": null,
+          "packagePath": "node_modules/earcut"
+        }
+      ],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "error",
+      "version": "4.4.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/error",
+          "declaredMetadata": "MIT",
+          "licenseFiles": []
+        }
+      ],
+      "licenseFiles": [],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "ev-store",
+      "version": "7.0.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/ev-store",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENCE",
+              "bytes": 1052,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENCE",
+          "bytes": 1052,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/ev-store"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "global",
+      "version": "4.4.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/global",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1052,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1052,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/global"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "grapheme-splitter",
+      "version": "1.0.4",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/grapheme-splitter",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1104,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1104,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/grapheme-splitter"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "declaredMetadata": "BSD-3-Clause",
+      "locations": [
+        {
+          "packagePath": "node_modules/ieee754",
+          "declaredMetadata": "BSD-3-Clause",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1465,
+              "identifiedAs": "BSD-3-Clause"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1465,
+          "identifiedAs": "BSD-3-Clause",
+          "packagePath": "node_modules/ieee754"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "individual",
+      "version": "3.0.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/individual",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENCE",
+              "bytes": 1050,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENCE",
+          "bytes": 1050,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/individual"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "is-object",
+      "version": "1.0.2",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/is-object",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1052,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1052,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/is-object"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "jsep",
+      "version": "1.6.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/jsep",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1093,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1093,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/jsep"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "kdbush",
+      "version": "4.1.0",
+      "declaredMetadata": "ISC",
+      "locations": [
+        {
+          "packagePath": "node_modules/kdbush",
+          "declaredMetadata": "ISC",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 750,
+              "identifiedAs": null
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 750,
+          "identifiedAs": null,
+          "packagePath": "node_modules/kdbush"
+        }
+      ],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "ktx-parse",
+      "version": "2.0.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/ktx-parse",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1078,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1078,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/ktx-parse"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "lerc",
+      "version": "2.0.0",
+      "declaredMetadata": "Apache-2.0",
+      "locations": [
+        {
+          "packagePath": "node_modules/lerc",
+          "declaredMetadata": "Apache-2.0",
+          "licenseFiles": []
+        }
+      ],
+      "licenseFiles": [],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "long",
+      "version": "3.2.0",
+      "declaredMetadata": "Apache-2.0",
+      "locations": [
+        {
+          "packagePath": "node_modules/s2-geometry/node_modules/long",
+          "declaredMetadata": "Apache-2.0",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 11560,
+              "identifiedAs": "Apache-2.0"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 11560,
+          "identifiedAs": "Apache-2.0",
+          "packagePath": "node_modules/s2-geometry/node_modules/long"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "martinez-polygon-clipping",
+      "version": "0.7.4",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/martinez-polygon-clipping",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1075,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1075,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/martinez-polygon-clipping"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "mersenne-twister",
+      "version": "1.1.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/mersenne-twister",
+          "declaredMetadata": "MIT",
+          "licenseFiles": []
+        }
+      ],
+      "licenseFiles": [],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "min-document",
+      "version": "2.19.2",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/min-document",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENCE",
+              "bytes": 1052,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENCE",
+          "bytes": 1052,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/min-document"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "next-tick",
+      "version": "0.2.2",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/next-tick",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENCE",
+              "bytes": 1075,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENCE",
+          "bytes": 1075,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/next-tick"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "pako",
+      "version": "3.0.2",
+      "declaredMetadata": "(MIT AND Zlib)",
+      "locations": [
+        {
+          "packagePath": "node_modules/pako",
+          "declaredMetadata": "(MIT AND Zlib)",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1104,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1104,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/pako"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "polylabel",
+      "version": "1.1.0",
+      "declaredMetadata": "ISC",
+      "locations": [
+        {
+          "packagePath": "node_modules/polylabel",
+          "declaredMetadata": "ISC",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 722,
+              "identifiedAs": null
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 722,
+          "identifiedAs": null,
+          "packagePath": "node_modules/polylabel"
+        }
+      ],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "process",
+      "version": "0.11.10",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/process",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1098,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1098,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/process"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "protobufjs",
+      "version": "8.8.1",
+      "declaredMetadata": "BSD-3-Clause",
+      "locations": [
+        {
+          "packagePath": "node_modules/protobufjs",
+          "declaredMetadata": "BSD-3-Clause",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1937,
+              "identifiedAs": "BSD-3-Clause"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1937,
+          "identifiedAs": "BSD-3-Clause",
+          "packagePath": "node_modules/protobufjs"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "quickselect",
+      "version": "3.0.0",
+      "declaredMetadata": "ISC",
+      "locations": [
+        {
+          "packagePath": "node_modules/quickselect",
+          "declaredMetadata": "ISC",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 750,
+              "identifiedAs": null
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 750,
+          "identifiedAs": null,
+          "packagePath": "node_modules/quickselect"
+        }
+      ],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "rbush",
+      "version": "4.0.1",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/rbush",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1076,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1076,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/rbush"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "resolve-protobuf-schema",
+      "version": "2.1.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/resolve-protobuf-schema",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1079,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1079,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/resolve-protobuf-schema"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "robust-predicates",
+      "version": "2.0.4",
+      "declaredMetadata": "Unlicense",
+      "locations": [
+        {
+          "packagePath": "node_modules/robust-predicates",
+          "declaredMetadata": "Unlicense",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1210,
+              "identifiedAs": "Unlicense"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1210,
+          "identifiedAs": "Unlicense",
+          "packagePath": "node_modules/robust-predicates"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2",
+      "declaredMetadata": "Apache-2.0",
+      "locations": [
+        {
+          "packagePath": "node_modules/rxjs",
+          "declaredMetadata": "Apache-2.0",
+          "licenseFiles": [
+            {
+              "file": "LICENSE.txt",
+              "bytes": 11064,
+              "identifiedAs": "Apache-2.0"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE.txt",
+          "bytes": 11064,
+          "identifiedAs": "Apache-2.0",
+          "packagePath": "node_modules/rxjs"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "s2-geometry",
+      "version": "1.2.10",
+      "declaredMetadata": "(MIT or Apache-2 or ISC)",
+      "locations": [
+        {
+          "packagePath": "node_modules/s2-geometry",
+          "declaredMetadata": "(MIT or Apache-2 or ISC)",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 821,
+              "identifiedAs": "ISC"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 821,
+          "identifiedAs": "ISC",
+          "packagePath": "node_modules/s2-geometry"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "splaytree",
+      "version": "0.1.4",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/splaytree",
+          "declaredMetadata": "MIT",
+          "licenseFiles": []
+        }
+      ],
+      "licenseFiles": [],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "string-template",
+      "version": "0.2.1",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/string-template",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENCE",
+              "bytes": 1054,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENCE",
+          "bytes": 1054,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/string-template"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "tinyqueue",
+      "version": "1.2.3",
+      "declaredMetadata": "ISC",
+      "locations": [
+        {
+          "packagePath": "node_modules/tinyqueue",
+          "declaredMetadata": "ISC",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 750,
+              "identifiedAs": null
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 750,
+          "identifiedAs": null,
+          "packagePath": "node_modules/tinyqueue"
+        }
+      ],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "tinyqueue",
+      "version": "2.0.3",
+      "declaredMetadata": "ISC",
+      "locations": [
+        {
+          "packagePath": "node_modules/polylabel/node_modules/tinyqueue",
+          "declaredMetadata": "ISC",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 750,
+              "identifiedAs": null
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 750,
+          "identifiedAs": null,
+          "packagePath": "node_modules/polylabel/node_modules/tinyqueue"
+        }
+      ],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "topojson-client",
+      "version": "3.1.0",
+      "declaredMetadata": "ISC",
+      "locations": [
+        {
+          "packagePath": "node_modules/topojson-client",
+          "declaredMetadata": "ISC",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 734,
+              "identifiedAs": null
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 734,
+          "identifiedAs": null,
+          "packagePath": "node_modules/topojson-client"
+        }
+      ],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "declaredMetadata": "0BSD",
+      "locations": [
+        {
+          "packagePath": "node_modules/tslib",
+          "declaredMetadata": "0BSD",
+          "licenseFiles": [
+            {
+              "file": "LICENSE.txt",
+              "bytes": 655,
+              "identifiedAs": null
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE.txt",
+          "bytes": 655,
+          "identifiedAs": null,
+          "packagePath": "node_modules/tslib"
+        }
+      ],
+      "review": "manifest-only license declaration; no root license file published"
+    },
+    {
+      "name": "urijs",
+      "version": "1.19.11",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/urijs",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE.txt",
+              "bytes": 1077,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE.txt",
+          "bytes": 1077,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/urijs"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "virtual-dom",
+      "version": "2.1.1",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/virtual-dom",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1054,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1054,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/virtual-dom"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "x-is-array",
+      "version": "0.1.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/x-is-array",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENCE",
+              "bytes": 1054,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENCE",
+          "bytes": 1054,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/x-is-array"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "x-is-string",
+      "version": "0.1.0",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/x-is-string",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENCE",
+              "bytes": 1054,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENCE",
+          "bytes": 1054,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/x-is-string"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    },
+    {
+      "name": "xtend",
+      "version": "4.0.2",
+      "declaredMetadata": "MIT",
+      "locations": [
+        {
+          "packagePath": "node_modules/xtend",
+          "declaredMetadata": "MIT",
+          "licenseFiles": [
+            {
+              "file": "LICENSE",
+              "bytes": 1078,
+              "identifiedAs": "MIT"
+            }
+          ]
+        }
+      ],
+      "licenseFiles": [
+        {
+          "file": "LICENSE",
+          "bytes": 1078,
+          "identifiedAs": "MIT",
+          "packagePath": "node_modules/xtend"
+        }
+      ],
+      "review": "license text read and identified; preserve upstream notices"
+    }
+  ]
+}
