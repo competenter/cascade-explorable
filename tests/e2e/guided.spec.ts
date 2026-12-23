@@ -279,20 +279,25 @@ test("K · accessibility: no axe violations in the guided question, the reveal, 
   await scan("learn panel open");
 });
 
-test("O · a new experiment is not ticked as done before it has been run", async ({ page }) => {
+test("O · a new experiment is not ticked as done, and the result announcement says whether the prediction held", async ({ page }) => {
   await openGuided(page);
   await run(page, "unchanged");
+  const verdict = (await page.getByTestId("guided-reveal").locator(".xp-verdict").textContent())!.replace(/^[✓↔]\s*/, "");
+  await expect(page.getByTestId("live-region")).toContainText(verdict);
   await page.getByTestId("guided-next").click();
   await expect(panel(page)).toHaveAttribute("data-phase", "predict");
   await expect(page.getByTestId(`step-${IDS[0]}`)).toHaveText("✓");
   await expect(page.getByTestId(`step-${IDS[1]}`)).toHaveText("2");
 });
 
-test("P · narrow phones: no sideways scroll and the comparison is fully visible", async ({ browser }) => {
+test("P · narrow phones: no sideways scroll, the comparison is fully visible, and the disabled Run instruction is readable", async ({ browser }) => {
   for (const width of [320, 360, 390]) {
     const context = await browser.newContext({ viewport: { width, height: 800 } });
     const page = await context.newPage();
     await openGuided(page, "fewer-connections");
+    // The instruction must not be dimmed: full opacity, so its contrast is that of its own colours.
+    await expect(page.getByTestId("guided-run")).toHaveCSS("opacity", "1");
+    await expect(page.getByTestId("guided-run")).toHaveCSS("color", "rgb(182, 195, 199)");
     await run(page, "stranded");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}px`).toBeLessThanOrEqual(0);
     expect(await page.locator(".xp-table-wrap").evaluate((el) => el.scrollWidth - el.clientWidth), `${width}px table`).toBeLessThanOrEqual(0);

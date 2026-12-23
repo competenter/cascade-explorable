@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { ScenarioInput } from "../types";
 import { listSegments } from "../explorable/closures";
-import { buildGuidedExperiment, GUIDED_IDS, runSetup, type GuidedExperiment, type GuidedId, type Outcome, type Setup } from "../explorable/guided";
+import { buildGuidedExperiment, buildReveal, GUIDED_IDS, runSetup, type GuidedExperiment, type GuidedId, type Outcome, type Setup } from "../explorable/guided";
 import { extractFacts } from "../explorable/facts";
 import { explain } from "../explorable/explain";
 import { formatPercentChange, roadLoads } from "../explorable/indicators";
@@ -144,7 +144,9 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
     : `City travel time: ${formatPercentChange(travelTime.changePercent) === "no change" ? "no change" : `${travelTime.changePercent > 0 ? "up" : "down"} ${formatPercentChange(travelTime.changePercent).replace(/^[+−]/, "")}`}, from ${whole(travelTime.baseline)} to ${whole(travelTime.live)} vehicle-minutes per hour.${stranded.live > 0 && travelTime.changePercent < 0 ? " It is lower only because stranded trips no longer travel." : ""}`;
   const overSpeech = `Roads over capacity: ${overloaded.live.length}${touched ? `, ${dOver === 0 ? "no change from" : `${Math.abs(dOver)} ${dOver > 0 ? "more than" : "fewer than"}`} the baseline of ${overloaded.baseline.length}` : ` at baseline`}.`;
   const strandedSpeech = stranded.live > 0 ? `Trips cut off: ${whole(stranded.live)} vehicles per hour, ${Math.round(stranded.share * 100)} percent of all trips.` : "Trips cut off: none. Every trip still has a route.";
-  const live = state.note || (touched ? `${explanation.headline} City travel time ${formatPercentChange(travelTime.changePercent)}. Overloaded roads ${overloaded.live.length}, was ${overloaded.baseline.length}. Trips cut off ${stranded.live > 0 ? `${whole(stranded.live)} vehicles per hour` : "none"}.` : "");
+  // Screen readers hear whether the prediction held, not only what changed on the map.
+  const verdict = experiment && guidedRun && state.prediction && state.ran === experiment.id ? `${buildReveal(experiment, state.prediction, guidedRun, referenceRun ?? undefined).headline} ` : "";
+  const live = state.note || (touched ? `${verdict}${explanation.headline} City travel time ${formatPercentChange(travelTime.changePercent)}. Overloaded roads ${overloaded.live.length}, was ${overloaded.baseline.length}. Trips cut off ${stranded.live > 0 ? `${whole(stranded.live)} vehicles per hour` : "none"}.` : "");
 
   const expect = !sel ? null : selClosed ? "This road is closed. Reopen it to give its traffic back." : (selBase?.flow ?? 0) < 1
     ? "No modelled trip uses this road today, so closing it should change nothing."

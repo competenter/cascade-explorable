@@ -131,7 +131,8 @@
 .xp-choices label:hover { border-color: #4a5f6b; } .xp-choices label.on { border-color: var(--xp-teal); background: #10262a; }
 .xp-choices input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--xp-teal); flex: none; }
 .xp-choices b { display: block; font-weight: 640; } .xp-choices small { display: block; color: var(--xp-mute); font-size: 13px; line-height: 1.4; }
-.xp-act:disabled { opacity: .5; cursor: not-allowed; }
+/* Not dimmed with opacity: the disabled Run button carries the instruction "Choose a prediction", which has to stay readable. */
+.xp-act.close:disabled { background: transparent; color: var(--xp-sub); border: 1px dashed #4a5f6b; cursor: not-allowed; transform: none; }
 .xp-reveal { border-left: 4px solid var(--xp-teal); padding: 4px 0 4px 14px; }
 .xp-reveal.differs { border-left-color: var(--xp-amber); }
 .xp-verdict { margin: 0 0 8px; font-size: 18px; font-weight: 640; line-height: 1.4; }
