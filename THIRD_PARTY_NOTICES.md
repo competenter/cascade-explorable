@@ -20,7 +20,7 @@ The MIT license applies to GEV source only, not its third-party data or assets.
 
 ## CesiumJS
 
-Package `cesium` 1.146.0, Copyright © 2011–2026 Cesium GS, Inc. License: Apache License 2.0. The complete license and bundled Cesium license notices from the package are preserved in [`CESIUM_LICENSES.md`](CESIUM_LICENSES.md). The version and resolved dependency graph are recorded in `package-lock.json`.
+Package `cesium` 1.146.0, Copyright © 2011–2026 Cesium GS, Inc. License: Apache License 2.0. The complete license and bundled Cesium license notices from the package are preserved in [`docs/third-party-licenses/CesiumJS-Apache-2.0.txt`](docs/third-party-licenses/CesiumJS-Apache-2.0.txt). The version and resolved dependency graph are recorded in `package-lock.json`.
 
 ## Bundled GEV sky data
 
@@ -33,7 +33,7 @@ GEV aircraft GLBs are listed individually in its [`public/models/README.md`](htt
 
 ## Stage 7 dependency inventory
 
-`npm run licenses:production` inventories the production dependency graph into `production-license-audit.json`. This is an initial metadata scan; package entries lacking a declared SPDX expression still require manual review of their own license files before redistribution. `CESIUM_LICENSES.md` contains Cesium's bundled license notice document.
+`npm run licenses:production` inventories the production dependency graph into `production-license-audit.json`. This is an initial metadata scan; package entries lacking a declared SPDX expression still require manual review of their own license files before redistribution. `docs/third-party-licenses/CesiumJS-Apache-2.0.txt` contains Cesium's bundled license notice document.
 
 ## Stage 8 real-place data/services (engineering review, not legal advice)
 

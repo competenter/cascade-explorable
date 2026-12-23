@@ -1,3 +1,12 @@
+THIRD-PARTY LICENCE: CesiumJS ONLY, NOT CASCADE
+
+The text below the line of "=" signs is the licence (Apache License 2.0) and the
+third-party notices of CesiumJS, a library used by CASCADE's optional 3D view.
+It applies to CesiumJS and the components it lists. It does not license CASCADE:
+no licence has been chosen for CASCADE's own source code.
+
+================================================================================
+
 Copyright 2011-2026 CesiumJS Contributors
 
                                  Apache License

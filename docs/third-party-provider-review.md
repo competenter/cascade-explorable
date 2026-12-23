@@ -5,7 +5,7 @@ This is an engineering inventory, not legal advice or a legal clearance. Review 
 ## Code and bundled assets
 
 - `gods-eye-view` is pinned to `5b8e6fbc38efec15e520a4f6f24403078efd6ecf`; its root source license is MIT. CASCADE imports its application lifecycle/viewer factory and bundled local scene assets, not the full upstream application/data feeds. MIT permission and notice remain in `THIRD_PARTY_NOTICES.md`.
-- CesiumJS 1.146.0 is Apache-2.0; its package notices are preserved in `CESIUM_LICENSES.md` and the generated `dist/web/cesium/ThirdParty` bundle.
+- CesiumJS 1.146.0 is Apache-2.0; its package notices are preserved in `docs/third-party-licenses/CesiumJS-Apache-2.0.txt` and the generated `dist/web/cesium/ThirdParty` bundle.
 - GEV's bundled Yale Bright Star Catalogue data is public-domain with requested acknowledgment; its Milky Way image is ESO/S. Brunier under CC BY 4.0 with upstream modifications/attribution. Their displayed upstream credit is retained. GEV's unrelated data collections, aircraft GLBs, live feeds, Google Street View/tiles and non-commercial datasets are not intentionally used as CASCADE data.
 - OSM snapshot/fixture data carries `© OpenStreetMap contributors` and ODbL 1.0 attribution. Exported snapshots preserve attribution; redistribution of a derivative database can invoke ODbL share-alike obligations. This is not a claim that every rendered map view is itself a database; check the applicable ODbL terms.
 
