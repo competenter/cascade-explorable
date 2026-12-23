@@ -25,6 +25,8 @@ type State = {
   network: NetworkId; demand: number; closed: string[]; selected: string | null; note: string;
   view: "after" | "before";
   phase: "predict" | "result"; prediction: Outcome | null;
+  /** The guided experiment that was last run, so a result is only ever credited to the experiment that produced it. */
+  ran: GuidedId | null;
   done: Partial<Record<GuidedId, { prediction: Outcome; actual: Outcome }>>;
   /** Roads the visitor has closed at some point, per network. Powers the "find the weak spots" challenge. */
   everClosed: Record<NetworkId, string[]>;
@@ -34,9 +36,9 @@ type Action =
   | { t: "select"; id: string } | { t: "close"; id: string } | { t: "reopen"; id: string } | { t: "reset" }
   | { t: "network"; network: NetworkId; keep: string[]; note: string } | { t: "demand"; demand: number }
   | { t: "view"; view: "after" | "before" }
-  | { t: "predict"; outcome: Outcome } | { t: "run"; setup: Setup } | { t: "tryAgain" } | { t: "finish"; id: GuidedId; actual: Outcome };
+  | { t: "predict"; outcome: Outcome } | { t: "run"; id: GuidedId; setup: Setup } | { t: "tryAgain" } | { t: "finish"; id: GuidedId; actual: Outcome };
 
-const FRESH = { network: "original" as NetworkId, demand: 1, closed: [] as string[], selected: null, note: "", view: "after" as const, phase: "predict" as const, prediction: null };
+const FRESH = { network: "original" as NetworkId, demand: 1, closed: [] as string[], selected: null, note: "", view: "after" as const, phase: "predict" as const, prediction: null, ran: null };
 const INITIAL: State = { ...FRESH, done: {}, everClosed: { original: [], reduced: [] } };
 const uniq = (ids: string[]) => [...new Set(ids)];
 
@@ -51,7 +53,7 @@ function reducer(state: State, action: Action): State {
     case "demand": return { ...state, demand: action.demand, view: "after", note: "" };
     case "view": return { ...state, view: action.view };
     case "predict": return { ...state, prediction: action.outcome };
-    case "run": return { ...state, network: action.setup.network, demand: action.setup.demand, closed: action.setup.closed, selected: action.setup.closed[0] ?? null, phase: "result", view: "after", note: "", everClosed: { ...state.everClosed, [action.setup.network]: uniq([...state.everClosed[action.setup.network], ...action.setup.closed]) } };
+    case "run": return { ...state, network: action.setup.network, demand: action.setup.demand, closed: action.setup.closed, selected: action.setup.closed[0] ?? null, phase: "result", ran: action.id, view: "after", note: "", everClosed: { ...state.everClosed, [action.setup.network]: uniq([...state.everClosed[action.setup.network], ...action.setup.closed]) } };
     case "tryAgain": return { ...state, ...FRESH, note: "Experiment reset. Make a new prediction." };
     case "finish": return { ...state, done: { ...state.done, [action.id]: { prediction: state.prediction ?? action.actual, actual: action.actual } } };
   }
@@ -135,7 +137,7 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
   // Guided runs: the engine's answer for the experiment's own setup and its reference, never recomputed by hand.
   const guidedRun = useMemo(() => experiment && state.phase === "result" ? runSetup(city, experiment.setup) : null, [city, experiment, state.phase]);
   const referenceRun = useMemo(() => experiment?.reference && state.phase === "result" ? runSetup(city, experiment.reference) : null, [city, experiment, state.phase]);
-  useEffect(() => { if (guidedRun && experiment) dispatch({ t: "finish", id: experiment.id, actual: guidedRun.outcome }); }, [guidedRun, experiment]);
+  useEffect(() => { if (guidedRun && experiment && state.ran === experiment.id) dispatch({ t: "finish", id: experiment.id, actual: guidedRun.outcome }); }, [guidedRun, experiment]);
 
   // Spoken descriptions of each indicator, so the change is stated in words and not only by colour or glyph.
   const timeSpeech = !touched ? `City travel time: baseline, ${whole(travelTime.baseline)} vehicle-minutes per hour.`
@@ -224,7 +226,7 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
             experiment={experiment ?? null} loading={experiment === undefined} ids={available} currentId={currentId} position={guidedPosition} total={available.length}
             phase={state.phase} prediction={state.prediction} done={state.done} run={guidedRun} reference={referenceRun} labelOf={labelOf}
             onPredict={(outcome) => dispatch({ t: "predict", outcome })}
-            onRun={() => experiment && dispatch({ t: "run", setup: experiment.setup })}
+            onRun={() => experiment && dispatch({ t: "run", id: experiment.id, setup: experiment.setup })}
             onShowMap={() => mapColRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })}
             onTryAgain={() => dispatch({ t: "tryAgain" })}
             onPick={(id) => go({ view: "explorer", mode: "guided", experiment: id })}

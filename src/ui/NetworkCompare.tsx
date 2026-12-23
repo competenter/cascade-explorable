@@ -13,17 +13,17 @@ export function NetworkCompare({ rows, labelOf }: { rows: CompareRow[]; labelOf:
   return <section className="xp-card xp-compare" aria-labelledby="xp-cmp-title" data-testid="network-compare">
     <h2 id="xp-cmp-title" className="xp-eyebrow">Same closure, two designs</h2>
     <p className="xp-hint">Closing {roads || "the same roads"} in each network, at the same traffic level. Each network is compared with its own baseline.</p>
-    <div className="xp-table-wrap"><table>
+    <div className="xp-table-wrap"><table role="table">
       <caption className="xp-sr">Comparison of the same road closure in two networks</caption>
-      <thead><tr><th scope="col">Network</th><th scope="col">City travel time</th><th scope="col">Roads over capacity</th><th scope="col">Trips cut off</th><th scope="col">Result</th></tr></thead>
-      <tbody>{rows.map((row) => {
+      <thead role="rowgroup"><tr role="row">{["Network", "City travel time", "Roads over capacity", "Trips cut off", "Result"].map((heading) => <th key={heading} role="columnheader" scope="col">{heading}</th>)}</tr></thead>
+      <tbody role="rowgroup">{rows.map((row) => {
         const { indicators } = row.run.facts;
-        return <tr key={row.label} data-testid={`compare-${row.hypothetical ? "reduced" : "original"}`} className={row.hypothetical ? "is-hypothetical" : ""}>
-          <th scope="row">{row.label}{row.hypothetical && <small> · hypothetical</small>}{row.skipped > 0 && <small> · {row.skipped} closed {row.skipped === 1 ? "road" : "roads"} not in this network</small>}</th>
-          <td>{formatPercentChange(indicators.travelTime.changePercent)}{indicators.stranded.live > 0 && indicators.travelTime.changePercent < 0 && <small>lower only because trips are cut off</small>}</td>
-          <td>{indicators.overloaded.baseline.length} → {indicators.overloaded.live.length}</td>
-          <td>{indicators.stranded.live > 0 ? `${whole(indicators.stranded.live)} veh/h (${Math.round(indicators.stranded.share * 100)}%)` : "None"}</td>
-          <td>{outcomeLabel(row.run.outcome)}</td>
+        return <tr role="row" key={row.label} data-testid={`compare-${row.hypothetical ? "reduced" : "original"}`} className={row.hypothetical ? "is-hypothetical" : ""}>
+          <th role="rowheader" scope="row">{row.label}{row.hypothetical && <small> · hypothetical</small>}{row.skipped > 0 && <small> · {row.skipped} closed {row.skipped === 1 ? "road" : "roads"} not in this network</small>}</th>
+          <td role="cell" data-label="City travel time">{formatPercentChange(indicators.travelTime.changePercent)}{indicators.stranded.live > 0 && indicators.travelTime.changePercent < 0 && <small>lower only because trips are cut off</small>}</td>
+          <td role="cell" data-label="Roads over capacity">{indicators.overloaded.baseline.length} → {indicators.overloaded.live.length}</td>
+          <td role="cell" data-label="Trips cut off">{indicators.stranded.live > 0 ? `${whole(indicators.stranded.live)} veh/h (${Math.round(indicators.stranded.share * 100)}%)` : "None"}</td>
+          <td role="cell" data-label="Result">{outcomeLabel(row.run.outcome)}</td>
         </tr>;
       })}</tbody>
     </table></div>

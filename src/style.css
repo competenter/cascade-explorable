@@ -23,8 +23,8 @@
 }
 
 * { box-sizing: border-box; }
-html { min-width: 360px; background: var(--canvas); scroll-behavior: smooth; }
-body { margin: 0; min-width: 360px; min-height: 100vh; color: var(--text); background: var(--canvas); font-size: 14px; }
+html { min-width: 320px; background: var(--canvas); scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--text); background: var(--canvas); font-size: 14px; }
 button, input { font: inherit; }
 button { color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -462,7 +462,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .place-chooser-fields { grid-template-columns: 1fr 1fr .8fr .6fr; }
 }
 @media (max-width: 800px) {
-  html, body { min-width: 360px; }
+  html, body { min-width: 320px; }
   .topbar { min-height: auto; padding: 13px 15px 12px; grid-template-columns: 1fr auto; gap: 11px; }
   .wordmark { font-size: 13px; }
   .brand-mark { width: 25px; height: 25px; }
@@ -531,6 +531,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .scenario-control, .impact-section, .trace-section, .intervention-section, .inspector { padding-inline: 12px; }
   .metric-value { font-size: 30px; }
   .metric-footnote { font-size: 7px; }
+}
+/* Under 360px the two map captions no longer fit on one line. */
+@media (max-width: 359px) {
+  .map-coordinates { bottom: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

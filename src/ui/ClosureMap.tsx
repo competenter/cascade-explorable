@@ -39,6 +39,20 @@ function readingOrder(input: ScenarioInput, positions: Record<string, Point>) {
   }).sort((p, q) => (p.a.y + p.b.y) - (q.a.y + q.b.y) || (p.a.x + p.b.x) - (q.a.x + q.b.x));
 }
 
+type Anchor = "start" | "middle" | "end";
+type Spot = { x: number; y: number; anchor: Anchor };
+type Box = { x0: number; x1: number; y0: number; y1: number };
+const VIEW: Box = { x0: 60, x1: 750, y0: 70, y1: 520 }; // the svg viewBox below
+
+const textBox = ({ x, y, anchor }: Spot, chars: number, size: number): Box => {
+  const width = chars * size * 0.62;
+  const x0 = anchor === "start" ? x : anchor === "end" ? x - width : x - width / 2;
+  return { x0, x1: x0 + width, y0: y - size * 0.9, y1: y + size * 0.25 };
+};
+const around = (x: number, y: number, r: number): Box => ({ x0: x - r, x1: x + r, y0: y - r, y1: y + r });
+const collides = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+const inView = (b: Box) => b.x0 >= VIEW.x0 && b.x1 <= VIEW.x1 && b.y0 >= VIEW.y0 && b.y1 <= VIEW.y1;
+
 export function ClosureMap({ input, positions, result, facts, selected, showGhost, view = "after", removed = [], hypothetical = false, onSelect }: ClosureMapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -62,6 +76,47 @@ export function ClosureMap({ input, positions, result, facts, selected, showGhos
   }, []);
   /** Font size and hit height in map units, chosen so they render at a fixed size in CSS pixels. */
   const fontSize = Math.min(28, MIN_TEXT_PX / scale);
+  // On narrow screens the labels are large in map units, so they move out of the way of the intersection names.
+  const compact = fontSize > 18;
+
+  /** Each traffic-change number takes the first spot that stays on the map and clear of names, markers and other numbers. */
+  const spots = new Map<string, Spot>();
+  const taken: Box[] = input.nodes.flatMap((node) => { const p = positions[node.id]; return p ? [textBox({ x: p.x - 10, y: p.y - 11, anchor: "end" }, 2, fontSize), around(p.x, p.y, 7)] : []; });
+  for (const { segment, a, b } of roads) {
+    const mx = (a.x + b.x) / 2; const my = (a.y + b.y) / 2;
+    if (closed.has(segment.id)) taken.push(around(mx, my, 11));
+    else if (overloaded.has(segment.id)) taken.push(Math.abs(a.y - b.y) < 1 ? around(mx, my + 14, 9) : around(mx - 14, my, 9));
+  }
+  /** The selected road's name, drawn on wider screens only: the panel beside the map names it too. */
+  const tag = (() => {
+    const item = compact ? undefined : roads.find((road) => road.segment.id === selected); if (!item) return null;
+    const text = roadLabel(item.segment.from, item.segment.to);
+    const mx = (item.a.x + item.b.x) / 2; const my = (item.a.y + item.b.y) / 2;
+    const w = text.length * fontSize * 0.66 + fontSize; const h = fontSize * 1.6;
+    const horizontal = Math.abs(item.a.y - item.b.y) < 1;
+    const dx = horizontal ? 0 : mx + w + 18 > VIEW.x1 ? -(w / 2 + 18) : w / 2 + 18; const dy = horizontal ? -(h / 2 + 18) : 0;
+    return { text, w, h, x: mx + dx, y: my + dy };
+  })();
+  if (tag) taken.push({ x0: tag.x - tag.w / 2, x1: tag.x + tag.w / 2, y0: tag.y - tag.h / 2, y1: tag.y + tag.h / 2 });
+  for (const { segment, a, b } of showAfter ? roads : []) {
+    const delta = gain.get(segment.id) ?? loss.get(segment.id);
+    if (delta === undefined || closed.has(segment.id)) continue;
+    const mx = (a.x + b.x) / 2; const my = (a.y + b.y) / 2;
+    const above: Spot = { x: mx, y: my - 14, anchor: "middle" }; const below: Spot = { x: mx, y: my + fontSize + 2, anchor: "middle" };
+    const beside = (dy: number): Spot[] => [{ x: mx + 15, y: my + dy, anchor: "start" }, { x: mx - 15, y: my + dy, anchor: "end" }];
+    const level = compact ? fontSize / 2 : 0;
+    const options = Math.abs(a.y - b.y) < 1
+      ? [...(compact ? [below, above] : [above, below]), ...[-24, 24].flatMap((dx) => [{ ...below, x: mx + dx }, { ...above, x: mx + dx }]), { ...below, y: below.y + fontSize * 1.2 }, { ...above, y: above.y - fontSize * 1.2 }]
+      : [...beside(level), ...beside(level - fontSize * 1.2), ...beside(level + fontSize * 1.2)];
+    const chars = whole(Math.abs(delta)).length + 3;
+    const covered = (option: Spot) => {
+      const box = textBox(option, chars, fontSize);
+      return taken.reduce((sum, other) => sum + Math.max(0, Math.min(box.x1, other.x1) - Math.max(box.x0, other.x0)) * Math.max(0, Math.min(box.y1, other.y1) - Math.max(box.y0, other.y0)), inView(box) ? 0 : 1e9);
+    };
+    const spot = options.reduce((best, option) => (covered(option) < covered(best) ? option : best));
+    spots.set(segment.id, spot);
+    taken.push(textBox(spot, chars, fontSize));
+  }
   const hitHeight = HIT_PX / scale;
   const tabStop = focusId ?? selected ?? roads[0]?.segment.id;
 
@@ -126,29 +181,20 @@ export function ClosureMap({ input, positions, result, facts, selected, showGhos
       {roads.map(({ segment, a, b }) => {
         const mx = (a.x + b.x) / 2; const my = (a.y + b.y) / 2;
         const horizontal = Math.abs(a.y - b.y) < 1;
-        const offX = horizontal ? 0 : 15; const offY = horizontal ? -14 : 0;
-        const anchor = horizontal ? "middle" : "start";
         if (closed.has(segment.id)) return showAfter ? <g key={segment.id} className="xp-x" transform={`translate(${mx} ${my})`}><circle r="11" /><path d="M-5 -5L5 5M5 -5L-5 5" /></g> : <g key={segment.id} className="xp-x xp-x-pending" transform={`translate(${mx} ${my})`}><circle r="11" /><text y="4" textAnchor="middle" style={{ fontSize: 11 }}>?</text></g>;
         const delta = showAfter ? gain.get(segment.id) ?? loss.get(segment.id) : undefined;
+        const spot = spots.get(segment.id);
         const over = overloaded.has(segment.id);
         return <g key={segment.id}>
-          {over && <g className="xp-over-badge" transform={`translate(${mx + (horizontal ? 0 : -14)} ${my + (horizontal ? 14 : 0)})`}><circle r="9" /><text y="4" textAnchor="middle">!</text></g>}
-          {delta !== undefined && <text className={`xp-delta ${delta > 0 ? "up" : "down"}`} style={{ fontSize }} x={mx + offX} y={my + offY} textAnchor={anchor}>{delta > 0 ? "▲ +" : "▼ −"}{whole(Math.abs(delta))}</text>}
+          {over && <g className="xp-over-badge" transform={`translate(${mx + (horizontal ? 0 : -14)} ${my + (horizontal ? (spot && spot.y > my ? -14 : 14) : 0)})`}><circle r="9" /><text y="4" textAnchor="middle">!</text></g>}
+          {delta !== undefined && spot && <text className={`xp-delta ${delta > 0 ? "up" : "down"}`} style={{ fontSize }} x={spot.x} y={spot.y} textAnchor={spot.anchor}>{delta > 0 ? "▲ +" : "▼ −"}{whole(Math.abs(delta))}</text>}
         </g>;
       })}
     </g>
     <g className="xp-nodes" aria-hidden="true">
       {input.nodes.map((node) => { const p = positions[node.id]; return p ? <g key={node.id}><circle cx={p.x} cy={p.y} r="6.5" className="xp-node" /><text x={p.x - 10} y={p.y - 11} textAnchor="end" className="xp-node-label" style={{ fontSize }}>{intersectionLabel(node.id)}</text></g> : null; })}
     </g>
-    {selected && (() => {
-      const item = roads.find((road) => road.segment.id === selected); if (!item) return null;
-      const text = roadLabel(item.segment.from, item.segment.to);
-      const mx = (item.a.x + item.b.x) / 2; const my = (item.a.y + item.b.y) / 2;
-      const w = text.length * fontSize * 0.66 + fontSize; const h = fontSize * 1.6;
-      const horizontal = Math.abs(item.a.y - item.b.y) < 1;
-      const dx = horizontal ? 0 : w / 2 + 18; const dy = horizontal ? -(h / 2 + 18) : 0;
-      return <g className="xp-sel-label" aria-hidden="true" transform={`translate(${mx + dx} ${my + dy})`}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx="3" /><text y={fontSize * 0.36} textAnchor="middle" style={{ fontSize }}>{text}</text></g>;
-    })()}
+    {tag && <g className="xp-sel-label" aria-hidden="true" transform={`translate(${tag.x} ${tag.y})`}><rect x={-tag.w / 2} y={-tag.h / 2} width={tag.w} height={tag.h} rx="3" /><text y={fontSize * 0.36} textAnchor="middle" style={{ fontSize }}>{tag.text}</text></g>}
     <g className="xp-targets">
       {roads.map(({ segment, a, b }) => {
         const id = segment.id; const len = Math.hypot(b.x - a.x, b.y - a.y); const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;

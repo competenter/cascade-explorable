@@ -30,26 +30,40 @@ test(`${label}: the app and the explorable load from the base path with no stray
   expect(await page.evaluate(() => location.hash)).toBe("#free-play");
 });
 
-test(`${label}: optional Cesium 3D loads its runtime, stylesheet and assets from the base path`, async ({ page }, testInfo) => {
-  test.setTimeout(120000);
-  await page.route("**/*", (route) => { const url = route.request().url(); return /^https?:/.test(url) && !url.startsWith("http://127.0.0.1:") ? route.abort() : route.continue(); });
+test(`${label}: a part that fails to load asks the visitor to refresh, without mentioning a local server`, async ({ page }) => {
+  await page.route("**/assets/ClosureExplorer-*.js", (route) => route.abort());
+  await page.goto("./");
+  const alert = page.getByRole("alert");
+  await expect(alert).toContainText("Something went wrong. Please refresh the page and try again.");
+  await expect(alert).not.toContainText("local server");
+  await page.unroute("**/assets/ClosureExplorer-*.js");
+  await alert.getByRole("button", { name: "Reload" }).click();
+  await expect(page.getByTestId("guided-panel")).toHaveAttribute("data-ready", "true");
+});
+
+// The public static build is 2D only. Anything Cesium- or Esri-related in the network log is a failure.
+const THREE_D = /\/cesium\/|Cesium\.js|CityScene|PlaceScene|arcgis|esri/i;
+
+test(`${label}: the public build has no 3D mode and never requests Cesium or Esri`, async ({ page }) => {
+  const requested: string[] = [];
+  page.on("request", (request) => requested.push(request.url()));
   const t = track(page);
   await page.goto("./#workshop");
-  expect(t.seen.some((r) => r.path.includes("cesium/"))).toBe(false); // 2D never touches Cesium
-  await page.getByRole("button", { name: "3D", exact: true }).click();
-  await expect(page.locator(".city-scene-canvas")).toBeVisible({ timeout: 60000 });
-  const cesium = t.seen.filter((r) => r.path.includes("/cesium/") || r.path.startsWith("/cesium"));
-  const expectedPrefix = `${BASE}cesium/`;
-  expect(cesium.length).toBeGreaterThan(2);
-  expect(cesium.filter((r) => !r.path.startsWith(expectedPrefix)), "no request escapes to a root-level /cesium/").toEqual([]);
-  expect(cesium.some((r) => r.path === `${expectedPrefix}Cesium.js` && r.status === 200)).toBe(true);
-  expect(cesium.some((r) => r.path === `${expectedPrefix}Widgets/widgets.css` && r.status === 200)).toBe(true);
-  expect(cesium.filter((r) => r.status >= 400)).toEqual([]);
-  // Cesium resolves its own workers and assets relative to where its script was loaded from.
-  expect(await page.evaluate(() => (window as unknown as { Cesium: { buildModuleUrl: (path: string) => string } }).Cesium.buildModuleUrl("Workers/probe.js"))).toBe(`${ORIGIN}${expectedPrefix}Workers/probe.js`);
-  testInfo.annotations.push({ type: "cesium-requests", description: String(cesium.length) }, { type: "cesium-worker-or-asset-requests", description: String(cesium.filter((r) => /Workers|Assets|ThirdParty/.test(r.path)).length) });
-  expect(t.seen.filter((r) => r.status >= 400)).toEqual([]);
-  expect(t.errors).toEqual([]);
+  await expect(page.locator(".scenario-heading h1")).toBeVisible();
+  await expect(page.getByRole("button", { name: "3D", exact: true })).toHaveCount(0);
+  await openPlace(page);
+  await page.getByRole("button", { name: "Load bundled sample" }).click();
+  await expect(page.getByRole("heading", { name: /Westminster, London · OSM snapshot/ }).first()).toBeVisible({ timeout: 30000 });
+  await expect(page.locator(".place-2d-map svg")).toBeVisible();
+  await expect(page.getByRole("button", { name: "3D", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Esri/ })).toHaveCount(0);
+  expect(await page.evaluate(() => "Cesium" in window)).toBe(false);
+  await page.waitForLoadState("networkidle");
+  expect(requested.filter((url) => THREE_D.test(url))).toEqual([]);
+  // The runtime is not merely unused: it is not in the site.
+  const runtime = await page.request.get(`${BASE}cesium/Cesium.js`);
+  expect(runtime.headers()["content-type"] ?? "").not.toContain("javascript");
+  expect(t.external).toEqual([]); expect(t.errors).toEqual([]);
 });
 
 async function openPlace(page: Page) {

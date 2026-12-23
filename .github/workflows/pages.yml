@@ -1,11 +1,6 @@
-# Checks CASCADE on every push to main, and can publish it to GitHub Pages as a static site.
-#
-# Publishing the site is off by default: without the repository variable below, a run installs, tests and builds,
-# and stops there. To deploy:
-#   1. Settings -> Pages -> Source: GitHub Actions
-#   2. Settings -> Secrets and variables -> Actions -> Variables: add PAGES_DEPLOY with the value true
-#   3. Actions -> this workflow -> Run workflow
-# The site is then served at https://<owner>.github.io/<repository>/.
+# Checks CASCADE and publishes it to GitHub Pages as a static site, on every push to main or when run by hand.
+# Needs Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+# The site is served at https://<owner>.github.io/<repository>/.
 name: Build and deploy
 
 on:
@@ -15,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -46,7 +39,7 @@ jobs:
       - run: npm run secrets:scan
       # Unit tests run the normal build first, then the engine, explorable and routing tests.
       - run: npm test
-      # The deployed build: sub-path base from the repository name, static-host messaging for the live OSM import.
+      # The deployed build: sub-path base from the repository name, 2D only, no live OSM import.
       - name: Build static site
         run: npx vite build
         env:
@@ -56,17 +49,24 @@ jobs:
       - run: node scripts/check-performance-budgets.mjs
         env:
           CASCADE_OUT_DIR: dist/pages
-      - uses: actions/configure-pages@v6
-        if: vars.PAGES_DEPLOY == 'true'
+          VITE_CASCADE_STATIC: "1"
+      # Fails the run if Cesium, a 3D scene or a third-party imagery address found its way into the site.
+      - run: node scripts/check-public-build.mjs
+        env:
+          CASCADE_OUT_DIR: dist/pages
       - uses: actions/upload-pages-artifact@v5
-        if: vars.PAGES_DEPLOY == 'true'
+        if: github.ref == 'refs/heads/main'
         with:
           path: dist/pages
 
   deploy:
-    if: vars.PAGES_DEPLOY == 'true'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    # Only this job may write to Pages.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

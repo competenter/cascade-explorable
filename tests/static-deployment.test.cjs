@@ -55,6 +55,11 @@ test("the Pages workflow builds with the repository-name base and the static fla
   assert.doesNotMatch(workflow, /pull_request/);
   assert.match(workflow, /insteadOf "ssh:\/\/git@github\.com\/"/, "the ssh-resolved git dependency must be fetched over https on a runner");
   assert.match(workflow, /branches: \[main\]/);
-  // Publishing the source must not publish the site: every Pages step and the deploy job wait for an explicit variable.
-  assert.equal(workflow.match(/if: vars\.PAGES_DEPLOY == 'true'/g).length, 3);
+  assert.match(workflow, /run: node scripts\/check-public-build\.mjs/, "the built site is checked for Cesium and Esri before upload");
+  // Only main is ever uploaded or deployed, the deploy waits for a passing build, and only it may write to Pages.
+  assert.equal(workflow.match(/if: github\.ref == 'refs\/heads\/main'/g).length, 2);
+  assert.match(workflow, /\n  deploy:\n    if: github\.ref == 'refs\/heads\/main'\n    needs: build\n/);
+  assert.match(workflow, /\npermissions:\n  contents: read\n\n/, "the workflow default must stay read-only");
+  assert.equal(workflow.match(/pages: write/g).length, 1);
+  assert.equal(workflow.match(/id-token: write/g).length, 1);
 });

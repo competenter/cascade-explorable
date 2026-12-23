@@ -279,6 +279,34 @@ test("K · accessibility: no axe violations in the guided question, the reveal, 
   await scan("learn panel open");
 });
 
+test("O · a new experiment is not ticked as done before it has been run", async ({ page }) => {
+  await openGuided(page);
+  await run(page, "unchanged");
+  await page.getByTestId("guided-next").click();
+  await expect(panel(page)).toHaveAttribute("data-phase", "predict");
+  await expect(page.getByTestId(`step-${IDS[0]}`)).toHaveText("✓");
+  await expect(page.getByTestId(`step-${IDS[1]}`)).toHaveText("2");
+});
+
+test("P · narrow phones: no sideways scroll and the comparison is fully visible", async ({ browser }) => {
+  for (const width of [320, 360, 390]) {
+    const context = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await context.newPage();
+    await openGuided(page, "fewer-connections");
+    await run(page, "stranded");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}px`).toBeLessThanOrEqual(0);
+    expect(await page.locator(".xp-table-wrap").evaluate((el) => el.scrollWidth - el.clientWidth), `${width}px table`).toBeLessThanOrEqual(0);
+    await context.close();
+  }
+});
+
+test("Q · if a lazy part of the app cannot be loaded, the page says so instead of going blank", async ({ page }) => {
+  await page.route(/ClosureExplorer.*\.js/, (route) => route.abort());
+  await page.goto("/");
+  await expect(page.getByRole("alert")).toContainText("Something went wrong. Please refresh the page and try again.");
+  await expect(page.getByRole("button", { name: "Reload" })).toBeVisible();
+});
+
 test("L · mobile (390 px): no sideways scroll, 44 px road targets, 12 px map labels, 44 px controls, and the result can be brought into view", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();

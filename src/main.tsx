@@ -8,6 +8,9 @@ import { DEFAULT_ROUTE, formatHash, parseHash, type Route } from "./explorable/r
 const ClosureExplorer = lazy(() => import("./ui/ClosureExplorer").then((module) => ({ default: module.ClosureExplorer })));
 import "./style.css";
 
+// The static public build (VITE_CASCADE_STATIC=1) is 2D only: no Cesium code, runtime or assets, and no third-party imagery.
+const HAS_3D = import.meta.env.VITE_CASCADE_STATIC !== "1";
+
 let cesiumRuntime: Promise<void> | null = null;
 function loadCesiumRuntime() {
   if ((globalThis as typeof globalThis & { Cesium?: unknown }).Cesium) return Promise.resolve();
@@ -25,11 +28,21 @@ function loadCesiumRuntime() {
   return cesiumRuntime;
 }
 
-const CityScene = lazy(async () => {
+const CityScene = HAS_3D ? lazy(async () => {
   await loadCesiumRuntime();
   return import("./visualization/CityScene").then((module) => ({ default: module.CityScene }));
-});
+}) : null;
 const PlaceWorkbench = lazy(() => import("./place/PlaceWorkbench").then((module) => ({ default: module.PlaceWorkbench })));
+
+// A lazy chunk can fail to load (the server was stopped, or the app was rebuilt under an open tab). Say so instead of going blank.
+class LoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (this.state.failed) return <main className="place-empty-state" role="alert"><p>Something went wrong. Please refresh the page and try again.</p><button type="button" className="button button-quiet" onClick={() => location.reload()}>Reload</button></main>;
+    return this.props.children;
+  }
+}
 
 class RendererBoundary extends Component<{ children: ReactNode; onFallback: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -105,8 +118,8 @@ function App() {
     }
   }, [appMode]);
 
-  if (appMode === "explore" && scenarioInput && scenarioDocument) return <Suspense fallback={<main className="place-empty-state">Loading the explorable…</main>}><ClosureExplorer input={scenarioInput} positions={scenarioDocument.display.positions} cityName={scenarioDocument.display.cityName} route={route.view === "explorer" ? route : DEFAULT_ROUTE} onRoute={navigate} /></Suspense>;
-  if (appMode === "place") return <Suspense fallback={<main className="place-empty-state">Loading local place tools…</main>}><PlaceWorkbench onBack={() => setAppMode("synthetic")} /></Suspense>;
+  if (appMode === "explore" && scenarioInput && scenarioDocument) return <LoadBoundary><Suspense fallback={<main className="place-empty-state">Loading the explorable…</main>}><ClosureExplorer input={scenarioInput} positions={scenarioDocument.display.positions} cityName={scenarioDocument.display.cityName} route={route.view === "explorer" ? route : DEFAULT_ROUTE} onRoute={navigate} /></Suspense></LoadBoundary>;
+  if (appMode === "place") return <LoadBoundary><Suspense fallback={<main className="place-empty-state">Loading local place tools…</main>}><PlaceWorkbench onBack={() => setAppMode("synthetic")} /></Suspense></LoadBoundary>;
 
   const activeCandidate: CandidateResult | undefined = simulation?.candidates.find((item) => item.candidateId === selectedCandidate);
   const baseline = simulation?.baseline;
@@ -169,11 +182,11 @@ function App() {
 
     <main id="main" className="workbench">
       <section className="map-column" aria-label="Schematic city canvas">
-        <div className="map-topline"><div><span className="eyebrow">REFERENCE SCHEMATIC</span><h2>{scenarioDocument.display.cityName}<span className="map-dot"> / </span>{view === "baseline" ? "Baseline" : currentTitle}</h2></div><div className="map-topline-actions"><span className="scale-note">{scenarioDocument.display.scaleNote}</span><div className="map-mode-switch" role="group" aria-label="City visualization"><button type="button" aria-pressed={mapMode === "2d"} className={mapMode === "2d" ? "active" : ""} onClick={() => setMapMode("2d")}>2D</button><button type="button" aria-pressed={mapMode === "3d"} className={mapMode === "3d" ? "active" : ""} onClick={() => setMapMode("3d")}>3D</button></div></div></div>
+        <div className="map-topline"><div><span className="eyebrow">REFERENCE SCHEMATIC</span><h2>{scenarioDocument.display.cityName}<span className="map-dot"> / </span>{view === "baseline" ? "Baseline" : currentTitle}</h2></div><div className="map-topline-actions"><span className="scale-note">{scenarioDocument.display.scaleNote}</span>{HAS_3D && <div className="map-mode-switch" role="group" aria-label="City visualization"><button type="button" aria-pressed={mapMode === "2d"} className={mapMode === "2d" ? "active" : ""} onClick={() => setMapMode("2d")}>2D</button><button type="button" aria-pressed={mapMode === "3d"} className={mapMode === "3d" ? "active" : ""} onClick={() => setMapMode("3d")}>3D</button></div>}</div></div>
         <div className="map-frame">
           <div className="map-toolbar" aria-label="Map display layers">{(["transport", "power", "access", "demand"] as Layer[]).map((layer) => <label className={`layer-chip layer-${layer} ${layers.has(layer) ? "is-on" : ""}`} key={layer}><input type="checkbox" checked={layers.has(layer)} onChange={() => toggleLayer(layer)} /><span className="layer-key" aria-hidden="true" />{layer.toUpperCase()}</label>)}</div>
           <div className="display-only-note">Map filters affect display only</div>
-          {mapMode === "3d" ? <RendererBoundary onFallback={() => setMapMode("2d")}><Suspense fallback={<div className="webgl-fallback" role="status">Loading local 3D city engine…</div>}><CityScene input={scenarioInput} positions={scenarioDocument.display.positions} componentPositions={scenarioDocument.display.componentPositions} simulation={simulation} active={active} baseline={baseline} view={view} selectedCandidateId={selectedCandidate} layers={layers} selection={selectedFeature} onSelect={setSelectedFeature} onFallback={() => setMapMode("2d")} /></Suspense></RendererBoundary> : <><NetworkMap input={scenarioInput} simulation={simulation} run={active} baseline={baseline} view={view} layers={layers} selection={selectedFeature} onSelect={setSelectedFeature} /><div className="map-scale"><span className="scale-line" />schematic · not to scale</div><div className="map-coordinates">LOCAL SCHEMATIC <span>·</span> {scenarioDocument.scenarioVersion}</div></>}
+          {CityScene && mapMode === "3d" ? <RendererBoundary onFallback={() => setMapMode("2d")}><Suspense fallback={<div className="webgl-fallback" role="status">Loading local 3D city engine…</div>}><CityScene input={scenarioInput} positions={scenarioDocument.display.positions} componentPositions={scenarioDocument.display.componentPositions} simulation={simulation} active={active} baseline={baseline} view={view} selectedCandidateId={selectedCandidate} layers={layers} selection={selectedFeature} onSelect={setSelectedFeature} onFallback={() => setMapMode("2d")} /></Suspense></RendererBoundary> : <><NetworkMap input={scenarioInput} simulation={simulation} run={active} baseline={baseline} view={view} layers={layers} selection={selectedFeature} onSelect={setSelectedFeature} /><div className="map-scale"><span className="scale-line" />schematic · not to scale</div><div className="map-coordinates">LOCAL SCHEMATIC <span>·</span> {scenarioDocument.scenarioVersion}</div></>}
         </div>
         <div className="map-footer"><span><i className="legend-line baseline-line" />Baseline</span><span><i className="legend-line outage-line" />Disrupted route</span><span><i className="legend-line mitigation-line" />Applied intervention</span><span className="map-footer-right">{scenarioInput.nodes.length} intersections <b>·</b> {scenarioInput.edges.length} directed arcs <b>·</b> {new Set(scenarioInput.edges.map((edge) => edge.segmentId ?? edge.id)).size} road segments</span></div>
         <details className="network-index" aria-label="Network item list"><summary className="index-label">NETWORK INDEX · {inputData.edges.length} arcs / {inputData.nodes.length} intersections / {inputData.components.length} infrastructure assets</summary><label className="network-search"><span className="sr-only">Filter network records</span><input type="search" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Find a road, node, asset, zone…" /></label><div className="network-index-list">{networkEntries.map((item) => <button key={`${item.kind}:${item.id}`} className={selectedFeature.id === item.id ? "index-item selected" : "index-item"} onClick={() => setSelectedFeature(item)}><span className={`index-swatch ${item.kind === "road" ? "road-swatch" : item.kind === "component" ? "power-swatch" : item.kind === "facility" ? "facility-swatch" : item.kind === "zone" ? "zone-swatch" : "signal-swatch"}`} />{featureTitle(item, inputData)} <code>{item.id}</code></button>)}</div>{networkEntries.length === 0 && <p>No matching network records.</p>}</details>

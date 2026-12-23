@@ -12,12 +12,15 @@ function placeOverpassProxy(): Plugin {
 // Deployment knobs (defaults keep the original root-served behaviour):
 //   CASCADE_BASE=/Cascade/   serve under a sub-path such as a GitHub Pages project site
 //   CASCADE_OUT_DIR=...      build output directory (default dist/web)
-//   VITE_CASCADE_STATIC=1    static host: the live OSM import (needs the local proxy) is shown as unavailable
+//   VITE_CASCADE_STATIC=1    public static build: the live OSM import (needs the local proxy) is shown as unavailable,
+//                            and the 3D views, Cesium and third-party imagery are left out of the build
 const deployBase = process.env.CASCADE_BASE || "/";
 const cesiumBase = `${deployBase.endsWith("/") ? deployBase : `${deployBase}/`}cesium/`;
 
+const publicBuild = process.env.VITE_CASCADE_STATIC === "1";
+
 export default defineConfig({
-  plugins: [react(), cesium(), placeOverpassProxy(), {
+  plugins: [react(), ...(publicBuild ? [] : [cesium()]), placeOverpassProxy(), {
     // The Cesium plugin copies its runtime to `<outDir>/<base>/cesium`, which is only right when the site is served from the
     // domain root. Setting `base` from a plugin that runs AFTER it keeps the plugin at "/" so the files land in
     // `<outDir>/cesium`, which is exactly where a static host serving `<outDir>` at `<base>` expects them.

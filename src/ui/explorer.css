@@ -42,7 +42,7 @@
 .xp-legend .k { width: 22px; height: 0; border-top: 4px solid var(--xp-teal); display: inline-block; }
 .k-busy { border-top-color: var(--xp-amber) !important; } .k-over { border-top: 4px dashed var(--xp-red) !important; } .k-ghost { border-top: 7px solid #3f4f58 !important; } .k-closed { border-top: 3px dotted #c3cfd4 !important; }
 .xp-legend b.up { color: #f6f4e8; } .xp-legend b.down { color: var(--xp-blue); } .xp-legend .k-over + b, .xp-legend li b { font-weight: 700; }
-.xp-side { display: grid; gap: 16px; }
+.xp-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .xp-card { background: var(--xp-card); border: 1px solid var(--xp-line); padding: 18px 20px; }
 .xp-card h2 { margin-bottom: 10px; }
 .xp-hint { margin: 0 0 12px; color: var(--xp-sub); }
@@ -75,7 +75,7 @@
 .xp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 .xp button:focus-visible, .xp select:focus-visible, .xp input:focus-visible { outline: 2px solid #f6f4e8; outline-offset: 3px; }
 @media (min-width: 981px) { .xp-mapcol { position: sticky; top: 12px; } }
-@media (max-width: 980px) { .xp-stage { grid-template-columns: 1fr; } .xp-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 980px) { .xp-stage { grid-template-columns: minmax(0, 1fr); } .xp-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .xp-facts dd { font-size: 17px; } .xp-lede { font-size: 16px; } .xp-m-value { font-size: 26px; } }
 
 /* ---- Stage 4: guided experiments, network design, before/after ---- */
@@ -143,6 +143,16 @@
 .xp-compare th, .xp-compare td { text-align: left; padding: 8px 10px 8px 0; border-top: 1px solid var(--xp-line); vertical-align: top; font-variant-numeric: tabular-nums; }
 .xp-compare thead th { color: var(--xp-mute); font-size: 12px; font-weight: 600; border-top: 0; }
 .xp-compare tr.is-hypothetical th { color: #f6dcb0; } .xp-compare small { display: block; color: var(--xp-mute); font-weight: 400; font-size: 12px; }
+
+/* Phones: one block per network, so no column (least of all the result) is hidden off to the side. */
+@media (max-width: 520px) {
+  .xp-compare table, .xp-compare tbody, .xp-compare tr, .xp-compare th, .xp-compare td { display: block; }
+  .xp-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .xp-compare tbody tr { border-top: 1px solid var(--xp-line); padding: 8px 0; }
+  .xp-compare tbody th, .xp-compare tbody td { border: 0; padding: 2px 0; }
+  .xp-compare td::before { content: attr(data-label) ": " / ""; color: var(--xp-mute); }
+  .xp-compare td small { display: inline; margin-left: 4px; }
+}
 
 .xp-learn { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--xp-line); }
 .xp-learn h2 { margin: 0 0 16px; font-size: 26px; letter-spacing: -.02em; } .xp-learn h3 { margin: 22px 0 10px; font-size: 16px; }
