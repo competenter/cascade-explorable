@@ -1,7 +1,9 @@
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const audit = JSON.parse(await readFile("production-license-audit.json", "utf8"));
+const inventoryPath = "docs/dependency-audit/production-dependency-inventory.json";
+const reportPath = "docs/dependency-audit/production-dependency-file-review.json";
+const audit = JSON.parse(await readFile(inventoryPath, "utf8"));
 const unknownKeys = new Set(audit.unknownLicensePackages.map(({ name, version }) => `${name}@${version}`));
 const rows = new Map();
 const licenseName = (text) => {
@@ -51,5 +53,6 @@ const packages = [...unknownKeys].map((key) => {
   return { name, version, declaredMetadata: manifest, locations, licenseFiles: files, review: hasCopyleft ? "copyleft/reciprocal term present; manual legal review required" : recognized ? "license text read and identified; preserve upstream notices" : manifest ? "manifest-only license declaration; no root license file published" : "no license evidence found; unresolved" };
 }).sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
 const report = { reviewedAt: new Date().toISOString(), unknownMetadataCount: audit.unknownLicensePackages.length, locatedCount: packages.length, recognizedLicenseTextCount: packages.filter((item) => item.licenseFiles.some((file) => file.identifiedAs)).length, manifestOnlyCount: packages.filter((item) => item.review === "manifest-only license declaration; no root license file published").length, unresolvedCount: packages.filter((item) => item.review === "no license evidence found; unresolved").length, copyleftTextCount: packages.filter((item) => item.review === "copyleft/reciprocal term present; manual legal review required").length, reciprocalAlternativeCount: packages.filter((item) => /\bMPL-/i.test(item.declaredMetadata ?? "") && /\bOR\s+Apache/i.test(item.declaredMetadata ?? "")).length, packages };
-await writeFile("production-license-file-review.json", `${JSON.stringify(report, null, 2)}\n`);
-process.stdout.write(`${JSON.stringify({ unknownMetadataCount: report.unknownMetadataCount, locatedCount: report.locatedCount, recognizedLicenseTextCount: report.recognizedLicenseTextCount, manifestOnlyCount: report.manifestOnlyCount, unresolvedCount: report.unresolvedCount, copyleftTextCount: report.copyleftTextCount, reciprocalAlternativeCount: report.reciprocalAlternativeCount, report: "production-license-file-review.json" }, null, 2)}\n`);
+await mkdir(path.dirname(reportPath), { recursive: true });
+await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+process.stdout.write(`${JSON.stringify({ unknownMetadataCount: report.unknownMetadataCount, locatedCount: report.locatedCount, recognizedLicenseTextCount: report.recognizedLicenseTextCount, manifestOnlyCount: report.manifestOnlyCount, unresolvedCount: report.unresolvedCount, copyleftTextCount: report.copyleftTextCount, reciprocalAlternativeCount: report.reciprocalAlternativeCount, report: reportPath }, null, 2)}\n`);

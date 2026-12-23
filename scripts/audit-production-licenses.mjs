@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { mkdir, writeFile } from "node:fs/promises";
 
 const tree = JSON.parse(execFileSync("npm", ["ls", "--omit=dev", "--all", "--json"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
 const packages = new Map();
@@ -22,6 +22,8 @@ function walk(node, modulesDir = join(process.cwd(), "node_modules")) {
 }
 walk(tree);
 const result = [...packages.values()].sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
+const reportPath = "docs/dependency-audit/production-dependency-inventory.json";
 const report = { generatedAt: new Date().toISOString(), productionPackageCount: result.length, unknownLicensePackages: result.filter((item) => item.license === "UNKNOWN" || item.license === "null"), packages: result };
-await writeFile("production-license-audit.json", `${JSON.stringify(report, null, 2)}\n`);
-console.log(JSON.stringify({ productionPackageCount: report.productionPackageCount, unknownLicensePackages: report.unknownLicensePackages, report: "production-license-audit.json" }, null, 2));
+await mkdir(dirname(reportPath), { recursive: true });
+await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+console.log(JSON.stringify({ productionPackageCount: report.productionPackageCount, unknownLicensePackages: report.unknownLicensePackages, report: reportPath }, null, 2));
