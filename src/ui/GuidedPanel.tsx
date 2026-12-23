@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef } from "react";
+import { Fold } from "./Fold";
 import { buildReveal, GUIDED_TITLES, OUTCOME_CHOICES, type ExperimentRun, type GuidedExperiment, type GuidedId, type Outcome } from "../explorable/guided";
 
 export interface GuidedPanelProps {
@@ -47,14 +48,14 @@ export function GuidedPanel(p: GuidedPanelProps) {
         <fieldset className="xp-choices"><legend>Your prediction</legend>
           {OUTCOME_CHOICES.map((choice) => <label key={choice.id} className={p.prediction === choice.id ? "on" : ""}>
             <input type="radio" name="prediction" value={choice.id} checked={p.prediction === choice.id} onChange={() => p.onPredict(choice.id)} data-testid={`predict-${choice.id}`} />
-            <span><b>{choice.label}</b><small>{choice.detail}</small></span>
+            <span><b>{choice.label}</b><small className={p.prediction === choice.id ? "" : "xp-sr"}>{choice.detail}</small></span>
           </label>)}
         </fieldset>
         <button type="button" className="xp-act close" disabled={!p.prediction} onClick={p.onRun} data-testid="guided-run">{p.prediction ? `Close road ${p.experiment.setup.closed.map(p.labelOf).join(", ")} and run the simulation` : "Choose a prediction to run the simulation"}</button>
       </>}
       {p.phase === "result" && reveal && <div className={`xp-reveal ${reveal.verdict}`} data-testid="guided-reveal" data-verdict={reveal.verdict} data-actual={reveal.actual}>
         <p className="xp-verdict"><span aria-hidden="true">{reveal.verdict === "match" ? "✓" : "↔"}</span> {reveal.headline}</p>
-        <ul>{reveal.lines.map((line, index) => <li key={index}>{line}</li>)}</ul>
+        <Fold label="What happened"><ul>{reveal.lines.map((line, index) => <li key={index}>{line}</li>)}</ul></Fold>
         <button type="button" className="xp-showmap" onClick={p.onShowMap} data-testid="guided-showmap">↑ See it on the map</button>
         <div className="xp-reveal-actions">
           <button type="button" className="xp-act reopen" onClick={p.onTryAgain} data-testid="guided-retry">↺ Reset and predict again</button>

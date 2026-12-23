@@ -63,6 +63,12 @@ export function ClosureMap({ input, positions, result, facts, selected, showGhos
   const gain = new Map(facts.gainers.map((item) => [item.segmentId, item.delta]));
   const loss = new Map(facts.losers.map((item) => [item.segmentId, item.delta]));
   const showAfter = view === "after";
+  // City blocks fill the gaps between streets. They are scenery: nothing in the model depends on them.
+  const blocks = useMemo(() => {
+    const xs = [...new Set(input.nodes.map((node) => positions[node.id]?.x).filter((v): v is number => v !== undefined))].sort((a, b) => a - b);
+    const ys = [...new Set(input.nodes.map((node) => positions[node.id]?.y).filter((v): v is number => v !== undefined))].sort((a, b) => a - b);
+    return xs.slice(1).flatMap((right, i) => ys.slice(1).map((bottom, j) => ({ x: xs[i]! + 13, y: ys[j]! + 13, w: right - xs[i]! - 26, h: bottom - ys[j]! - 26, key: `${i}-${j}` })));
+  }, [input, positions]);
   const overloaded = new Set(showAfter ? facts.indicators.overloaded.live : facts.indicators.overloaded.baseline);
   const shown = showAfter ? after : before;
   const [scale, setScale] = useState(1);
@@ -146,11 +152,11 @@ export function ClosureMap({ input, positions, result, facts, selected, showGhos
 
   return <svg ref={svgRef} className={`xp-map${hypothetical ? " is-hypothetical" : ""}`} viewBox="60 70 690 450" role="group" aria-label={`${hypothetical ? "Hypothetical network with fewer connections" : "Harbor Loop"} road map. Roads are buttons; use the arrow keys to move between roads and Enter to select one.`} data-testid="explorer-map" data-closed={result.closed.join(",")} data-ghost={showGhost ? "on" : "off"} data-view={view} data-hit-px={HIT_PX}>
     <defs>
-      <pattern id="xp-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1f2d35" strokeWidth=".7" /></pattern>
-      <pattern id="xp-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="#3a3223" strokeWidth="3" /></pattern>
+      <pattern id="xp-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="#e2c98c" strokeWidth="3" /></pattern>
     </defs>
     <rect x="0" y="0" width="820" height="560" className="xp-ground" />
-    <rect x="0" y="0" width="820" height="560" fill={hypothetical ? "url(#xp-hatch)" : "url(#xp-grid)"} opacity={hypothetical ? ".55" : "1"} />
+    <g className="xp-blocks" aria-hidden="true">{blocks.map((block) => <rect key={block.key} x={block.x} y={block.y} width={block.w} height={block.h} rx="4" />)}</g>
+    {hypothetical && <rect x="0" y="0" width="820" height="560" fill="url(#xp-hatch)" opacity=".55" />}
     <g aria-hidden="true" className="xp-removed-layer">
       {removed.map((segment) => { const a = positions[segment.from]; const b = positions[segment.to]; return a && b ? <path key={segment.id} data-removed={segment.id} d={`M${a.x} ${a.y}L${b.x} ${b.y}`} className="xp-removed" /> : null; })}
     </g>

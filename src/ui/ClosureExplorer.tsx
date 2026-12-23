@@ -13,6 +13,9 @@ import { sweepSingleClosures } from "../explorable/sweep";
 import { ClosureMap } from "./ClosureMap";
 import { GuidedPanel } from "./GuidedPanel";
 import { LearnPanel } from "./LearnPanel";
+import { Fold } from "./Fold";
+import { Tutorial, tutorialSeen } from "./Tutorial";
+import { isTutorialReady, TUTORIAL_TEXT } from "./tutorialText";
 import { NetworkCompare, type CompareRow } from "./NetworkCompare";
 import "./explorer.css";
 
@@ -77,6 +80,10 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const [showGhost, setShowGhost] = useState(true);
   const mapColRef = useRef<HTMLDivElement>(null);
+  // Offered only once its wording exists; ?tutorial=preview (and the dev server) show the unwritten version.
+  const tutorialAvailable = useMemo(() => import.meta.env.DEV || isTutorialReady() || new URLSearchParams(window.location.search).get("tutorial") === "preview", []);
+  const [tour, setTour] = useState<null | "first-visit" | "asked">(() => tutorialAvailable && !tutorialSeen() && !window.location.hash ? "first-visit" : null);
+  const tourButton = useRef<HTMLButtonElement>(null);
   const networks = useMemo(() => buildNetworks(city), [city]);
   const mode = route.mode;
   const routeKey = formatHash(route) || "#";
@@ -184,23 +191,26 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
   const go = (next: Route) => onRoute(next);
   const modeButton = (target: "guided" | "free", text: string) => <button type="button" className={`xp-tab${mode === target ? " on" : ""}`} aria-pressed={mode === target} onClick={() => go(target === "guided" ? { view: "explorer", mode: "guided", experiment: null } : { view: "explorer", mode: "free" })} data-testid={`mode-${target}`}>{text}</button>;
 
-  return <div className="xp" data-testid="explorer" data-mode={mode} data-network={effective.network} data-traffic={effective.demand} data-compute-ms={closureStats.lastComputeMs.toFixed(2)} data-explanation-kind={explanation.kind}>
+  return <div className={`xp${tour ? " is-touring" : ""}`} data-testid="explorer" data-mode={mode} data-network={effective.network} data-traffic={effective.demand} data-compute-ms={closureStats.lastComputeMs.toFixed(2)} data-explanation-kind={explanation.kind}>
     <header className="xp-top">
       <span className="xp-brand"><b>CASCADE</b> <span>an explorable</span></span>
       <nav className="xp-modes" aria-label="Explorable sections">{modeButton("guided", "Guided experiments")}{modeButton("free", "Free play")}</nav>
-      <a className="xp-workshop-link" href="#workshop" aria-label="Network overview and power-outage workshop" onClick={(event) => { event.preventDefault(); go({ view: "workshop" }); }}>Network overview →</a>
-      <span className="xp-badge">Fictional city · simplified model</span>
+      <div className="xp-top-end">
+        {tutorialAvailable && <button ref={tourButton} type="button" className="xp-tour-open" onClick={() => setTour("asked")} data-testid="tutorial-open">{TUTORIAL_TEXT.openButton}</button>}
+        <a className="xp-workshop-link" href="#workshop" aria-label="Network overview and power-outage workshop" onClick={(event) => { event.preventDefault(); go({ view: "workshop" }); }}>Network overview →</a>
+      </div>
     </header>
     <main className="xp-main" id="main">
-      <section className="xp-intro" aria-labelledby="xp-title">
-        <p className="xp-kicker">How do redundancy, capacity and alternative routes decide whether a city can take a disruption?</p>
-        <h1 id="xp-title">What happens when a road closes?</h1>
-        <p className="xp-lede">{`${cityName} is an invented city of ${city.nodes.length} intersections joined by ${networks.original.segments.length} roads. Every hour, ${whole(city.demandPairs.reduce((sum, pair) => sum + pair.vehiclesPerHour, 0))} vehicles make ${city.demandPairs.length} regular trips. `}{mode === "guided" ? "Make a prediction, close a road, and see whether the model agrees." : "Choose any road, close it, and watch where the traffic goes."}</p>
-        <p className="xp-model">An educational model that finds each driver's cheapest route as roads fill up. It is not a prediction of any real city's traffic.</p>
-      </section>
-
       <section className="xp-stage" aria-label="City map and results">
         <div className="xp-mapcol" ref={mapColRef}>
+          <section className="xp-intro" aria-labelledby="xp-title">
+            <h1 id="xp-title">What happens when a road closes?</h1>
+            <Fold className="xp-about" label="Fictional city · simplified model">
+              <p className="xp-kicker">How do redundancy, capacity and alternative routes decide whether a city can take a disruption?</p>
+              <p className="xp-lede">{`${cityName} is an invented city of ${city.nodes.length} intersections joined by ${networks.original.segments.length} roads. Every hour, ${whole(city.demandPairs.reduce((sum, pair) => sum + pair.vehiclesPerHour, 0))} vehicles make ${city.demandPairs.length} regular trips. `}{mode === "guided" ? "Make a prediction, close a road, and see whether the model agrees." : "Choose any road, close it, and watch where the traffic goes."}</p>
+              <p className="xp-model">An educational model that finds each driver's cheapest route as roads fill up. It is not a prediction of any real city's traffic.</p>
+            </Fold>
+          </section>
           {network.hypothetical && <p className="xp-hypo-banner" role="note" data-testid="hypothetical-banner"><b>Hypothetical network.</b> {cityName} with {network.removed.length} of its {networks.original.segments.length} roads removed, to test what less redundancy does. This is not the original city.</p>}
           <div className="xp-mapbar">
             <span className="xp-eyebrow" data-testid="map-status">{network.label}{effective.demand !== 1 ? ` · ${TRAFFIC_LEVELS.find((level) => level.value === effective.demand)?.label.toLowerCase()}` : ""} · {touched ? `${result.closed.length} ${result.closed.length === 1 ? "road" : "roads"} closed` : "all roads open"}</span>
@@ -208,71 +218,10 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
               <button type="button" aria-pressed={state.view === "before"} onClick={() => dispatch({ t: "view", view: "before" })} data-testid="view-before">Before</button>
               <button type="button" aria-pressed={state.view === "after"} onClick={() => dispatch({ t: "view", view: "after" })} data-testid="view-after">After</button>
             </div>}
-            <label className="xp-ghost-toggle"><input type="checkbox" checked={showGhost} onChange={(event) => setShowGhost(event.target.checked)} /> Show baseline traffic as a ghost</label>
           </div>
           <div className={`xp-mapframe${network.hypothetical ? " is-hypothetical" : ""}`}><ClosureMap input={input} positions={positions} result={result} facts={facts} selected={state.selected} showGhost={showGhost} view={state.view} removed={network.removed} hypothetical={network.hypothetical} onSelect={(id) => dispatch({ t: "select", id })} /></div>
-          <ul className="xp-legend" aria-label="Map key">
-            <li><i className="k k-flow" />Traffic (thicker = more vehicles)</li>
-            <li><i className="k k-busy" />Over 70% of capacity</li>
-            <li><i className="k k-over" />Over capacity <b>!</b></li>
-            <li><i className="k k-ghost" />Baseline ghost</li>
-            <li><i className="k k-closed" />Closed ✕</li>
-            <li><i className="k k-up" />More traffic <b className="up">▲</b></li>
-            <li><i className="k k-down" />Less traffic <b className="down">▼</b></li>
-            {network.hypothetical && <li><i className="k k-removed" />Road removed in this network</li>}
-          </ul>
-        </div>
-
-        <div className="xp-side">
-          {mode === "guided" && <GuidedPanel
-            experiment={experiment ?? null} loading={experiment === undefined} ids={available} currentId={currentId} position={guidedPosition} total={available.length}
-            phase={state.phase} prediction={state.prediction} done={state.done} run={guidedRun} reference={referenceRun} labelOf={labelOf}
-            onPredict={(outcome) => dispatch({ t: "predict", outcome })}
-            onRun={() => experiment && dispatch({ t: "run", id: experiment.id, setup: experiment.setup })}
-            onShowMap={() => mapColRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })}
-            onTryAgain={() => dispatch({ t: "tryAgain" })}
-            onPick={(id) => go({ view: "explorer", mode: "guided", experiment: id })}
-            onNext={() => { const next = available[guidedPosition + 1]; if (next) go({ view: "explorer", mode: "guided", experiment: next }); else go({ view: "explorer", mode: "free" }); }}
-          />}
-
-          {mode === "free" && <section className="xp-card xp-controls" aria-labelledby="xp-design-title" data-testid="design-controls">
-            <h2 id="xp-design-title" className="xp-eyebrow">Network design and traffic</h2>
-            <div className="xp-seg-control" role="group" aria-label="Network design">
-              {(["original", "reduced"] as NetworkId[]).map((id) => <button key={id} type="button" aria-pressed={state.network === id} onClick={() => switchNetwork(id)} data-testid={`network-${id}`}>{networks[id].hypothetical ? "Hypothetical: fewer connections" : "Original city"}</button>)}
-            </div>
-            <p className="xp-hint">{state.network === "reduced" ? `${network.removed.length} of the city's ${networks.original.segments.length} roads (all of them north-south) are removed. It is a teaching experiment, not a proposal.` : "The city as authored. Switch to the hypothetical network to repeat the same closures with fewer alternative routes."}</p>
-            <div className="xp-seg-control" role="group" aria-label="Traffic level">
-              {TRAFFIC_LEVELS.map((level) => <button key={level.value} type="button" aria-pressed={state.demand === level.value} onClick={() => dispatch({ t: "demand", demand: level.value })} data-testid={`traffic-${level.value}`}>{level.label}</button>)}
-            </div>
-            <p className="xp-hint">Traffic level scales every trip ({whole(demand)} vehicles per hour now). The model was tested from 0.5× to 3×; this explorable offers 1×, 1.5× and 2×.</p>
-            {state.network === "reduced" && weakSpots.length > 0 && <p className="xp-challenge" data-testid="weak-spots">Challenge: in this network, <b>{weakSpots.length}</b> single closures cut trips off. You have found <b data-testid="weak-spots-found">{foundSpots.length}</b>.{foundSpots.length === weakSpots.length ? " That is all of them." : ""}</p>}
-          </section>}
-
-          {(mode === "free" || state.selected) && <section className="xp-card xp-select" aria-labelledby="xp-sel-title" data-testid="road-card">
-            <h2 id="xp-sel-title" className="xp-eyebrow">Selected road</h2>
-            {!sel && <p className="xp-hint">Select a road on the map, or choose one here.</p>}
-            {sel && <>
-              <p className="xp-road-name"><strong>{labelOf(sel.id)}</strong> <span>{roadClassLabel(sel.roadClass)}</span></p>
-              <dl className="xp-facts">
-                <div><dt>Traffic today</dt><dd>{whole(selBase?.flow ?? 0)} <small>vehicles per hour</small></dd></div>
-                <div><dt>Capacity</dt><dd>{whole(selBase?.capacity ?? 0)} <small>per direction</small></dd></div>
-                <div><dt>Busiest direction</dt><dd>{Math.round((selBase?.load ?? 0) * 100)}% <small>of capacity</small></dd></div>
-              </dl>
-              {mode === "free" ? <>
-                <p className="xp-expect" data-testid="expect">{expect}</p>
-                <button type="button" className={`xp-act ${selClosed ? "reopen" : "close"}`} onClick={() => dispatch({ t: selClosed ? "reopen" : "close", id: sel.id })} data-testid="toggle-closure">{selClosed ? `Reopen road ${labelOf(sel.id)}` : `Close road ${labelOf(sel.id)}`}</button>
-              </> : <p className="xp-expect">In the guided experiments the closure is chosen for you. <a href="#free-play" onClick={(event) => { event.preventDefault(); go({ view: "explorer", mode: "free" }); }}>Try closing this road in free play</a>.</p>}
-            </>}
-            {mode === "free" && <label className="xp-pick">Or choose a road
-              <select value={state.selected ?? ""} onChange={(event) => event.target.value && dispatch({ t: "select", id: event.target.value })}>
-                <option value="">Choose a road…</option>
-                {segments.map((segment) => <option key={segment.id} value={segment.id}>{roadLabel(segment.from, segment.to)} · {roadClassLabel(segment.roadClass)}{state.closed.includes(segment.id) ? " (closed)" : ""}</option>)}
-              </select>
-            </label>}
-          </section>}
-
-          <section className="xp-card" aria-labelledby="xp-ind-title">
-            <h2 id="xp-ind-title" className="xp-eyebrow">Three indicators · baseline vs now</h2>
+          <section className="xp-score" aria-labelledby="xp-ind-title">
+            <h2 id="xp-ind-title" className="xp-sr">Three indicators · baseline vs now</h2>
             <div className="xp-ind">
               <div className="xp-metric" role="group" aria-label={timeSpeech} data-testid="indicator-time" data-change={travelTime.changePercent.toFixed(4)}>
                 <span className="xp-m-label">City travel time</span>
@@ -292,13 +241,78 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
             </div>
           </section>
 
+          <ul className="xp-legend" aria-label="Map key">
+            <li><i className="k k-flow" />Traffic (thicker = more vehicles)</li>
+            <li><i className="k k-busy" />Over 70% of capacity</li>
+            <li><i className="k k-over" />Over capacity <b>!</b></li>
+            <li><i className="k k-ghost" />Baseline ghost</li>
+            <li><i className="k k-closed" />Closed ✕</li>
+            <li><i className="k k-up" />More traffic <b className="up">▲</b></li>
+            <li><i className="k k-down" />Less traffic <b className="down">▼</b></li>
+            {network.hypothetical && <li><i className="k k-removed" />Road removed in this network</li>}
+          </ul>
+          <label className="xp-ghost-toggle"><input type="checkbox" checked={showGhost} onChange={(event) => setShowGhost(event.target.checked)} /> Show baseline traffic as a ghost</label>
+        </div>
+
+        <div className="xp-side">
+          {mode === "guided" && <GuidedPanel
+            experiment={experiment ?? null} loading={experiment === undefined} ids={available} currentId={currentId} position={guidedPosition} total={available.length}
+            phase={state.phase} prediction={state.prediction} done={state.done} run={guidedRun} reference={referenceRun} labelOf={labelOf}
+            onPredict={(outcome) => dispatch({ t: "predict", outcome })}
+            onRun={() => experiment && dispatch({ t: "run", id: experiment.id, setup: experiment.setup })}
+            onShowMap={() => mapColRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })}
+            onTryAgain={() => dispatch({ t: "tryAgain" })}
+            onPick={(id) => go({ view: "explorer", mode: "guided", experiment: id })}
+            onNext={() => { const next = available[guidedPosition + 1]; if (next) go({ view: "explorer", mode: "guided", experiment: next }); else go({ view: "explorer", mode: "free" }); }}
+          />}
+
+          {mode === "free" && <section className="xp-card xp-controls" aria-labelledby="xp-design-title" data-testid="design-controls">
+            <h2 id="xp-design-title" className="xp-sr">Network design and traffic</h2>
+            <div className="xp-seg-control" role="group" aria-label="Network design">
+              {(["original", "reduced"] as NetworkId[]).map((id) => <button key={id} type="button" aria-pressed={state.network === id} onClick={() => switchNetwork(id)} data-testid={`network-${id}`}>{networks[id].hypothetical ? "Hypothetical: fewer connections" : "Original city"}</button>)}
+            </div>
+            <div className="xp-seg-control" role="group" aria-label="Traffic level">
+              {TRAFFIC_LEVELS.map((level) => <button key={level.value} type="button" aria-pressed={state.demand === level.value} onClick={() => dispatch({ t: "demand", demand: level.value })} data-testid={`traffic-${level.value}`}>{level.label}</button>)}
+            </div>
+            <Fold label="Network design and traffic">
+            <p className="xp-hint">{state.network === "reduced" ? `${network.removed.length} of the city's ${networks.original.segments.length} roads (all of them north-south) are removed. It is a teaching experiment, not a proposal.` : "The city as authored. Switch to the hypothetical network to repeat the same closures with fewer alternative routes."}</p>
+            <p className="xp-hint">Traffic level scales every trip ({whole(demand)} vehicles per hour now). The model was tested from 0.5× to 3×; this explorable offers 1×, 1.5× and 2×.</p>
+            </Fold>
+            {state.network === "reduced" && weakSpots.length > 0 && <p className="xp-challenge" data-testid="weak-spots">Challenge: in this network, <b>{weakSpots.length}</b> single closures cut trips off. You have found <b data-testid="weak-spots-found">{foundSpots.length}</b>.{foundSpots.length === weakSpots.length ? " That is all of them." : ""}</p>}
+          </section>}
+
+          {(mode === "free" || state.selected) && <section className="xp-card xp-select" aria-labelledby="xp-sel-title" data-testid="road-card">
+            <h2 id="xp-sel-title" className="xp-eyebrow">Selected road</h2>
+            {!sel && <p className="xp-hint">Select a road on the map, or choose one here.</p>}
+            {sel && <>
+              <p className="xp-road-name"><strong>{labelOf(sel.id)}</strong> <span>{roadClassLabel(sel.roadClass)}</span></p>
+              <div className={`xp-gauge ${(selBase?.load ?? 0) > 1 ? "over" : (selBase?.load ?? 0) > 0.7 ? "busy" : ""}`} aria-hidden="true"><i style={{ width: `${Math.min(100, (selBase?.load ?? 0) / 1.5 * 100)}%` }} /><b /></div>
+              <dl className="xp-facts">
+                <div><dt>Traffic today</dt><dd>{whole(selBase?.flow ?? 0)} <small>vehicles per hour</small></dd></div>
+                <div><dt>Capacity</dt><dd>{whole(selBase?.capacity ?? 0)} <small>per direction</small></dd></div>
+                <div><dt>Busiest direction</dt><dd>{Math.round((selBase?.load ?? 0) * 100)}% <small>of capacity</small></dd></div>
+              </dl>
+              {mode === "free" ? <>
+                <p className="xp-expect" data-testid="expect">{expect}</p>
+                <button type="button" className={`xp-act ${selClosed ? "reopen" : "close"}`} onClick={() => dispatch({ t: selClosed ? "reopen" : "close", id: sel.id })} data-testid="toggle-closure">{selClosed ? `Reopen road ${labelOf(sel.id)}` : `Close road ${labelOf(sel.id)}`}</button>
+              </> : <p className="xp-expect">In the guided experiments the closure is chosen for you. <a href="#free-play" onClick={(event) => { event.preventDefault(); go({ view: "explorer", mode: "free" }); }}>Try closing this road in free play</a>.</p>}
+            </>}
+            {mode === "free" && <label className="xp-pick">Or choose a road
+              <select value={state.selected ?? ""} onChange={(event) => event.target.value && dispatch({ t: "select", id: event.target.value })}>
+                <option value="">Choose a road…</option>
+                {segments.map((segment) => <option key={segment.id} value={segment.id}>{roadLabel(segment.from, segment.to)} · {roadClassLabel(segment.roadClass)}{state.closed.includes(segment.id) ? " (closed)" : ""}</option>)}
+              </select>
+            </label>}
+          </section>}
+
           {compareRows.length > 1 && <NetworkCompare rows={compareRows} labelOf={labelOf} />}
 
-          <section className="xp-card xp-explain" aria-labelledby="xp-exp-title" data-testid="explanation">
-            <h2 id="xp-exp-title" className="xp-eyebrow">What happened</h2>
+          <section className={mode === "guided" ? "xp-sr" : "xp-card xp-explain"} aria-labelledby="xp-exp-title" data-testid="explanation">
+            <h2 id="xp-exp-title" className="xp-sr">What happened</h2>
             {!outcome.ok && <p role="alert" className="xp-error">{outcome.message} The last valid result is shown.</p>}
             <p className="xp-headline" data-testid="headline">{explanation.headline}</p>
-            {explanation.details.length > 0 && <ul>{explanation.details.map((line, index) => <li key={index}>{line}</li>)}</ul>}
+            {explanation.details.length > 0 && mode === "free" && <Fold label="What happened"><ul>{explanation.details.map((line, index) => <li key={index}>{line}</li>)}</ul></Fold>}
+            {explanation.details.length > 0 && mode === "guided" && <ul className="xp-sr">{explanation.details.map((line, index) => <li key={index}>{line}</li>)}</ul>}
             <p className="xp-caveat">{explanation.caveat}</p>
           </section>
 
@@ -311,6 +325,10 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
       <LearnPanel />
       <footer className="xp-foot" data-testid="provenance"><p>Every graphic on this page is drawn in code. It loads no images, audio, fonts or outside data, and every number comes from the simulation running in your browser. {cityName} and its traffic are invented.</p></footer>
       <p className="xp-sr" role="status" aria-live="polite" data-testid="live-region">{live}</p>
+      {tour && <Tutorial mode={mode} selected={state.selected} closed={state.closed} takeFocus={tour === "asked"}
+        onMode={(next) => go(next === "free" ? { view: "explorer", mode: "free" } : { view: "explorer", mode: "guided", experiment: null })}
+        onSelect={(id) => dispatch({ t: "select", id })} onCloseRoad={(id) => dispatch({ t: "close", id })}
+        onDone={() => { setTour(null); tourButton.current?.focus({ preventScroll: true }); }} />}
     </main>
   </div>;
 }

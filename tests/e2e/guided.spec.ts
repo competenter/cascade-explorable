@@ -297,7 +297,7 @@ test("P · narrow phones: no sideways scroll, the comparison is fully visible, a
     await openGuided(page, "fewer-connections");
     // The instruction must not be dimmed: full opacity, so its contrast is that of its own colours.
     await expect(page.getByTestId("guided-run")).toHaveCSS("opacity", "1");
-    await expect(page.getByTestId("guided-run")).toHaveCSS("color", "rgb(182, 195, 199)");
+    await expect(page.getByTestId("guided-run")).toHaveCSS("color", "rgb(61, 74, 69)");
     await run(page, "stranded");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}px`).toBeLessThanOrEqual(0);
     expect(await page.locator(".xp-table-wrap").evaluate((el) => el.scrollWidth - el.clientWidth), `${width}px table`).toBeLessThanOrEqual(0);

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Fold } from "./Fold";
 import { bprMultiplier, BPR, CONCEPTS, DEEPER_NOTES, MODEL_LIMITS } from "../explorable/concepts";
 
 /** Interactive BPR curve: drag the load and read the model's own slowdown. The number is computed, not typed. */
@@ -26,7 +27,7 @@ export function LearnPanel() {
     <div className="xp-learn-grid">
       <div>
         <h3>Seven ideas</h3>
-        <dl className="xp-concepts">{CONCEPTS.map((concept) => <div key={concept.id}><dt>{concept.term}</dt><dd>{concept.meaning}</dd></div>)}</dl>
+        <div className="xp-concepts">{CONCEPTS.map((concept) => <Fold key={concept.id} label={concept.term}><p>{concept.meaning}</p></Fold>)}</div>
       </div>
       <div>
         <h3>Under the hood (optional)</h3>
@@ -35,8 +36,7 @@ export function LearnPanel() {
           {note.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           {note.id === "bpr" && <BprWidget />}
         </details>)}
-        <h3>What this model leaves out</h3>
-        <ul className="xp-limits" data-testid="model-limits">{MODEL_LIMITS.map((line) => <li key={line}>{line}</li>)}</ul>
+        <Fold className="xp-limits-fold" label="What this model leaves out"><ul className="xp-limits" data-testid="model-limits">{MODEL_LIMITS.map((line) => <li key={line}>{line}</li>)}</ul></Fold>
       </div>
     </div>
   </section>;
