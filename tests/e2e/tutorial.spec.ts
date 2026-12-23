@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { isTutorialReady } from "../../src/ui/tutorialText";
+import { TUTORIAL_TEXT } from "../../src/ui/tutorialText";
 
 const STEPS = ["explore", "inspect", "close", "compare", "guided", "reset", "export"];
 const tour = (page: Page) => page.getByTestId("tutorial");
@@ -9,16 +9,28 @@ async function openPreview(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
-  await page.goto("/?tutorial=preview");
+  await page.goto("/");
   await expect(tour(page)).toHaveAttribute("data-step", "explore");
   return errors;
 }
 
-test("the tutorial is offered only when its wording exists, so visitors never see placeholders", async ({ page }) => {
+test("it opens by itself on a first visit, and ?tutorial=preview opens it even after completion", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("guided-panel")).toHaveAttribute("data-ready", "true");
-  await expect(tour(page)).toHaveCount(isTutorialReady() ? 1 : 0);
-  await expect(page.getByTestId("tutorial-open")).toHaveCount(isTutorialReady() ? 1 : 0);
+  await expect(tour(page)).toHaveAttribute("data-step", "explore");
+  await page.getByTestId("tutorial-skip").click();
+  await page.goto("/");
+  await expect(page.getByTestId("explorer")).toBeVisible();
+  await expect(tour(page)).toHaveCount(0);
+  await page.goto("/?tutorial=preview");
+  await expect(tour(page)).toHaveAttribute("data-step", "explore");
+});
+
+test("every step has real wording", () => {
+  for (const { title, body } of Object.values(TUTORIAL_TEXT.steps)) {
+    expect(title.length).toBeGreaterThan(3);
+    expect(body.length).toBeGreaterThan(40);
+    expect(`${title} ${body}`).not.toContain("[");
+  }
 });
 
 for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }]) {
@@ -28,6 +40,7 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, {
     const errors = await openPreview(page);
     for (const [index, id] of STEPS.entries()) {
       await expect(tour(page)).toHaveAttribute("data-step", id);
+      await expect(tour(page)).toContainText(TUTORIAL_TEXT.steps[id as keyof typeof TUTORIAL_TEXT.steps].body);
       const spot = page.getByTestId("tutorial-spot");
       await expect(spot).toHaveAttribute("data-target", id);
       // The middle of the highlighted thing is on screen and not under the panel.
@@ -73,7 +86,7 @@ test("a first visit does not steal focus or block the app, and Skip is remembere
 
 test("keyboard: reopen, move through steps, and leave with Escape; no accessibility violations", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("cascade.tutorial", "done"));
-  await page.goto("/?tutorial=preview");
+  await page.goto("/");
   await page.getByTestId("tutorial-open").focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#xp-tour-title")).toBeFocused();
@@ -90,10 +103,10 @@ test("keyboard: reopen, move through steps, and leave with Escape; no accessibil
 });
 
 test("a direct link to an experiment is not interrupted, and the first step leaves the experiment usable", async ({ page }) => {
-  await page.goto("/?tutorial=preview#experiment/the-bridge");
+  await page.goto("/#experiment/the-bridge");
   await expect(page.getByTestId("guided-panel")).toHaveAttribute("data-ready", "true");
   await expect(tour(page)).toHaveCount(0);
-  await page.goto("/?tutorial=preview");
+  await page.goto("/");
   await page.reload();
   await expect(tour(page)).toHaveAttribute("data-step", "explore");
   await expect(page.getByTestId("explorer")).toHaveAttribute("data-mode", "guided");

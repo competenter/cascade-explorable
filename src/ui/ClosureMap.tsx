@@ -120,6 +120,8 @@ export function ClosureMap({ input, positions, result, facts, selected, showGhos
       return taken.reduce((sum, other) => sum + Math.max(0, Math.min(box.x1, other.x1) - Math.max(box.x0, other.x0)) * Math.max(0, Math.min(box.y1, other.y1) - Math.max(box.y0, other.y0)), inView(box) ? 0 : 1e9);
     };
     const spot = options.reduce((best, option) => (covered(option) < covered(best) ? option : best));
+    // On phones a tiny change with no clear spot keeps its highlight but loses its number, so labels never pile up.
+    if (compact && Math.abs(delta) < 10 && covered(spot) > 0) continue;
     spots.set(segment.id, spot);
     taken.push(textBox(spot, chars, fontSize));
   }

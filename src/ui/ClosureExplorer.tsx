@@ -15,7 +15,7 @@ import { GuidedPanel } from "./GuidedPanel";
 import { LearnPanel } from "./LearnPanel";
 import { Fold } from "./Fold";
 import { Tutorial, tutorialSeen } from "./Tutorial";
-import { isTutorialReady, TUTORIAL_TEXT } from "./tutorialText";
+import { TUTORIAL_TEXT } from "./tutorialText";
 import { NetworkCompare, type CompareRow } from "./NetworkCompare";
 import "./explorer.css";
 
@@ -80,9 +80,8 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
   const [state, dispatch] = useReducer(reducer, INITIAL);
   const [showGhost, setShowGhost] = useState(true);
   const mapColRef = useRef<HTMLDivElement>(null);
-  // Offered only once its wording exists; ?tutorial=preview (and the dev server) show the unwritten version.
-  const tutorialAvailable = useMemo(() => import.meta.env.DEV || isTutorialReady() || new URLSearchParams(window.location.search).get("tutorial") === "preview", []);
-  const [tour, setTour] = useState<null | "first-visit" | "asked">(() => tutorialAvailable && !tutorialSeen() && !window.location.hash ? "first-visit" : null);
+  // Opens by itself on a first visit, never over a direct link. ?tutorial=preview always opens it.
+  const [tour, setTour] = useState<null | "first-visit" | "asked">(() => new URLSearchParams(window.location.search).get("tutorial") === "preview" || (!tutorialSeen() && !window.location.hash) ? "first-visit" : null);
   const tourButton = useRef<HTMLButtonElement>(null);
   const networks = useMemo(() => buildNetworks(city), [city]);
   const mode = route.mode;
@@ -196,7 +195,7 @@ export function ClosureExplorer({ input: city, positions, cityName, route, onRou
       <span className="xp-brand"><b>CASCADE</b> <span>an explorable</span></span>
       <nav className="xp-modes" aria-label="Explorable sections">{modeButton("guided", "Guided experiments")}{modeButton("free", "Free play")}</nav>
       <div className="xp-top-end">
-        {tutorialAvailable && <button ref={tourButton} type="button" className="xp-tour-open" onClick={() => setTour("asked")} data-testid="tutorial-open">{TUTORIAL_TEXT.openButton}</button>}
+        <button ref={tourButton} type="button" className="xp-tour-open" onClick={() => setTour("asked")} data-testid="tutorial-open">{TUTORIAL_TEXT.openButton}</button>
         <a className="xp-workshop-link" href="#workshop" aria-label="Network overview and power-outage workshop" onClick={(event) => { event.preventDefault(); go({ view: "workshop" }); }}>Network overview →</a>
       </div>
     </header>
